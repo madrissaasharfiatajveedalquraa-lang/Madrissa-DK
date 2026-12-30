@@ -192,7 +192,6 @@
     .m-tile.paid { background: var(--green-soft); border-color: #22c55e; color: #14532d; }
     .m-tile.unpaid { background: var(--red-soft); border-color: #f87171; color: #7f1d1d; }
 
-    /* MUHTAMIM ON-SCREEN SIGNATURE PAD */
     .sig-wrap {
       border: 2px dashed #64748b; border-radius: 12px; background: #f8fafc;
       position: relative; margin-bottom: 8px; touch-action: none;
@@ -210,7 +209,6 @@
     .doc-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #cbd5e1; font-size: 14px; }
     .doc-row:last-child { border-bottom: none; }
 
-    /* BOTTOM 4 TABS: فیس وصولی | ڈیش بورڈ | ریمائنڈرز | مہتمم حوالگی */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
       background: #fff; border-top: 2px solid var(--gold);
@@ -328,12 +326,9 @@
   </aside>
 
   <main class="container">
-    <!-- TAB 1: RAPID LIVE-SEARCH FEE COLLECTION -->
     <section id="tab-collect" class="page active">
       <div class="search-hero">
-        <div class="sec-head" style="margin-bottom:4px;">
-          <span>⚡ فوری فیس وصولی (نام لکھتے ہی بچہ سامنے)</span>
-        </div>
+        <div class="sec-head" style="margin-bottom:4px;"><span>⚡ فوری فیس وصولی (نام لکھتے ہی بچہ سامنے)</span></div>
         <input type="text" id="rapidStudentSearch" placeholder="طالب علم کا نام، ولدیت یا رول نمبر لکھیں..." oninput="renderRapidSearch()" autocomplete="off">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--primary-dark);">
           <span>فعال مہینہ: <b id="rapidActiveMonthLbl"></b></span>
@@ -342,7 +337,6 @@
         <div id="rapidSearchResults" style="margin-top:8px;max-height:240px;overflow-y:auto;"></div>
       </div>
 
-      <!-- INSTANT FEE ENTRY FORM -->
       <div id="rapidFeeCard" class="card" style="display:none;border:2px solid var(--primary);">
         <div class="sec-head">
           <span id="rfStudentTitle">فیس اندراج</span>
@@ -352,71 +346,37 @@
         <input type="hidden" id="rfStudentName">
         <input type="hidden" id="rfFatherName">
         <input type="hidden" id="rfPhone">
-
         <div class="grid-2">
-          <div>
-            <label>مہینہ منتخب کریں</label>
-            <select id="rfMonth" onchange="recalcRapidFee()"></select>
-          </div>
-          <div>
-            <label>تاریخِ وصولی</label>
-            <input type="date" id="rfDate">
-          </div>
+          <div><label>مہینہ منتخب کریں</label><select id="rfMonth" onchange="recalcRapidFee()"></select></div>
+          <div><label>تاریخِ وصولی</label><input type="date" id="rfDate"></div>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label>مقررہ ماہانہ فیس (روپے)</label>
-            <input type="number" id="rfMonthlyFee" oninput="recalcRapidBalance()">
-          </div>
-          <div>
-            <label>وصول شدہ رقم (روپے) *</label>
-            <input type="number" id="rfPaidAmount" oninput="recalcRapidBalance()" style="border-color:var(--green);font-weight:bold;font-size:17px;">
-          </div>
+          <div><label>مقررہ ماہانہ فیس (روپے)</label><input type="number" id="rfMonthlyFee" oninput="recalcRapidBalance()"></div>
+          <div><label>وصول شدہ رقم (روپے) *</label><input type="number" id="rfPaidAmount" oninput="recalcRapidBalance()" style="border-color:var(--green);font-weight:bold;font-size:17px;"></div>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label>بقایا رقم (اگر کم دی ہو)</label>
-            <input type="number" id="rfBalanceDue" readonly style="background:#fee2e2;color:var(--red);font-weight:bold;">
-          </div>
-          <div>
-            <label>کیفیت / نوٹ (اختیاری)</label>
-            <input type="text" id="rfNotes" placeholder="مثلاً نقد وصول...">
-          </div>
+          <div><label>بقایا رقم (اگر کم دی ہو)</label><input type="number" id="rfBalanceDue" readonly style="background:#fee2e2;color:var(--red);font-weight:bold;"></div>
+          <div><label>کیفیت / نوٹ (اختیاری)</label><input type="text" id="rfNotes" placeholder="مثلاً نقد وصول..."></div>
         </div>
-
         <div class="grid-2" style="margin-top:4px;">
           <button class="btn btn-primary" onclick="submitRapidFee()">محفوظ کریں اور رسید بنائیں ✓</button>
           <button class="btn btn-outline" onclick="cancelRapidFee()">منسوخ کریں</button>
         </div>
       </div>
 
-      <!-- RECENT FEE RECEIPTS -->
       <div class="card">
-        <div class="sec-head">
-          <span>🧾 حالیہ فیس رسیدیں</span>
-          <span class="badge badge-green" id="recentFeeCountBadge">0</span>
-        </div>
+        <div class="sec-head"><span>🧾 حالیہ فیس رسیدیں</span><span class="badge badge-green" id="recentFeeCountBadge">0</span></div>
         <div id="recentFeesList"></div>
       </div>
     </section>
 
-    <!-- TAB 2: DASHBOARD -->
     <section id="tab-dashboard" class="page">
       <div class="card" style="padding:10px 12px;">
         <div class="grid-2">
-          <div>
-            <label>مہینہ</label>
-            <select id="dashMonth" onchange="refreshAll()" style="margin-bottom:0;"></select>
-          </div>
-          <div>
-            <label>سال</label>
-            <select id="dashYear" onchange="refreshAll()" style="margin-bottom:0;"></select>
-          </div>
+          <div><label>مہینہ</label><select id="dashMonth" onchange="refreshAll()" style="margin-bottom:0;"></select></div>
+          <div><label>سال</label><select id="dashYear" onchange="refreshAll()" style="margin-bottom:0;"></select></div>
         </div>
       </div>
-
       <div id="dueAlertBanner" style="display:none;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:12px;padding:9px 12px;margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
@@ -426,68 +386,39 @@
           <button class="btn btn-sm btn-gold" onclick="openTab('reminders')">یاد دہانی بھیجیں</button>
         </div>
       </div>
-
       <div class="kpi-grid">
-        <div class="kpi-card k-green">
-          <div class="kpi-lbl">وصول شدہ فیس (ماہانہ)</div>
-          <div class="kpi-val" id="kpiFeeColl">0</div>
-        </div>
-        <div class="kpi-card k-red">
-          <div class="kpi-lbl">بقایا فیس (ماہانہ)</div>
-          <div class="kpi-val" id="kpiFeeDue" style="color:var(--red);">0</div>
-        </div>
-        <div class="kpi-card k-green">
-          <div class="kpi-lbl">دکاندار صدقات و زکوٰۃ</div>
-          <div class="kpi-val" id="kpiSadaqat">0</div>
-        </div>
-        <div class="kpi-card k-red">
-          <div class="kpi-lbl">کل اخراجات و تنخواہیں</div>
-          <div class="kpi-val" id="kpiExpSal" style="color:var(--red);">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-lbl">مہتمم صاحب حوالگی</div>
-          <div class="kpi-val" id="kpiMuhtamim">0</div>
-        </div>
-        <div class="kpi-card k-gold">
-          <div class="kpi-lbl">موجودہ نقد بیلنس (کیش)</div>
-          <div class="kpi-val" id="kpiNetCash">0</div>
-        </div>
+        <div class="kpi-card k-green"><div class="kpi-lbl">وصول شدہ فیس (ماہانہ)</div><div class="kpi-val" id="kpiFeeColl">0</div></div>
+        <div class="kpi-card k-red"><div class="kpi-lbl">بقایا فیس (ماہانہ)</div><div class="kpi-val" id="kpiFeeDue" style="color:var(--red);">0</div></div>
+        <div class="kpi-card k-green"><div class="kpi-lbl">دکاندار صدقات و زکوٰۃ</div><div class="kpi-val" id="kpiSadaqat">0</div></div>
+        <div class="kpi-card k-red"><div class="kpi-lbl">کل اخراجات و تنخواہیں</div><div class="kpi-val" id="kpiExpSal" style="color:var(--red);">0</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">مہتمم صاحب حوالگی</div><div class="kpi-val" id="kpiMuhtamim">0</div></div>
+        <div class="kpi-card k-gold"><div class="kpi-lbl">موجودہ نقد بیلنس (کیش)</div><div class="kpi-val" id="kpiNetCash">0</div></div>
       </div>
     </section>
 
-    <!-- TAB 3: POLITE & RESPECTFUL URDU REMINDERS CENTER -->
     <section id="tab-reminders" class="page">
       <div class="card">
-        <div class="sec-head">
-          <span>🔔 باوقار و شائستہ فیس یاد دہانی (اردو)</span>
-          <span class="badge badge-red" id="remDueCountBadge">0 باقی</span>
-        </div>
-
+        <div class="sec-head"><span>🔔 باوقار و شائستہ فیس یاد دہانی (اردو)</span><span class="badge badge-red" id="remDueCountBadge">0 باقی</span></div>
         <label>یاد دہانی کا مرحلہ منتخب کریں</label>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
           <button class="btn btn-sm btn-primary" id="remBtn1" onclick="setUrduRemStage('1')">پہلی اطلاع</button>
           <button class="btn btn-sm btn-outline" id="remBtn2" onclick="setUrduRemStage('2')">دوسری یاد دہانی</button>
           <button class="btn btn-sm btn-outline" id="remBtn3" onclick="setUrduRemStage('3')">مؤدبانہ گزارش</button>
         </div>
-
         <div style="background:#f8fbfa;border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:12px;font-weight:bold;color:var(--primary-dark);">پیغام کا نمونہ (والدین کے لیے شائستہ اردو تحریر):</span>
+            <span style="font-size:12px;font-weight:bold;color:var(--primary-dark);">پیغام کا نمونہ:</span>
             <button class="btn btn-sm btn-outline" style="padding:1px 7px;font-size:11px;" onclick="resetUrduRemMarks()">نشانات ری سیٹ</button>
           </div>
           <div id="remUrduPreview" style="font-size:13px;color:#1e293b;white-space:pre-line;line-height:1.8;"></div>
         </div>
-
         <div class="grid-2" style="margin-bottom:10px;">
           <button class="btn btn-wa" onclick="sendNextUrduReminder('wa')">📲 اگلا واٹس ایپ بھیجیں</button>
           <button class="btn btn-sms" onclick="sendNextUrduReminder('sms')">✉️ اگلا SMS بھیجیں</button>
         </div>
-
         <input type="text" id="remSearchInp" placeholder="بقایا طالب علم تلاش کریں..." oninput="renderUrduReminders()">
         <div id="remPendingStudentsList"></div>
       </div>
-
-      <!-- DEDICATED PRINTABLE & WHATSAPP-SHAREABLE REMINDER LIST FOR MUHTAMIM / RECORD -->
       <div class="card">
         <div class="sec-head">
           <span>📄 بقایا / ریمائنڈر طلبہ کی الگ فہرست</span>
@@ -509,129 +440,66 @@
       </div>
     </section>
 
-    <!-- TAB 4: MUHTAMIM HANDOVER & ON-SCREEN DIGITAL SIGNATURE -->
     <section id="tab-handover" class="page">
       <div class="card">
-        <div class="sec-head">
-          <span>✍️ مہتمم صاحب کو رقم حوالگی اور دستخط</span>
-          <span class="badge badge-green" id="hoAvailableCashBadge">کیش بیلنس: 0</span>
-        </div>
-
+        <div class="sec-head"><span>✍️ مہتمم صاحب کو رقم حوالگی اور دستخط</span><span class="badge badge-green" id="hoAvailableCashBadge">کیش بیلنس: 0</span></div>
         <div class="grid-2">
-          <div>
-            <label>حوالگی کی رقم (روپے) *</label>
-            <input type="number" id="hoAmountInp" placeholder="0">
-          </div>
-          <div>
-            <label>تاریخِ حوالگی *</label>
-            <input type="date" id="hoDateInp">
-          </div>
+          <div><label>حوالگی کی رقم (روپے) *</label><input type="number" id="hoAmountInp" placeholder="0"></div>
+          <div><label>تاریخِ حوالگی *</label><input type="date" id="hoDateInp"></div>
         </div>
         <button class="btn btn-sm btn-gold" style="margin-bottom:9px;" onclick="fillAllAvailableCash()">مکمل موجودہ کیش بیلنس درج کریں</button>
-
         <div class="grid-2">
-          <div>
-            <label>جمع کروانے والا (ناظم / مدرس)</label>
-            <input type="text" id="hoFromInp" value="ناظمِ مدرسہ">
-          </div>
-          <div>
-            <label>وصول کنندہ (مہتمم صاحب)</label>
-            <input type="text" id="hoToInp" value="مہتمم صاحب — مدرسہ اشرفیہ">
-          </div>
+          <div><label>جمع کروانے والا</label><input type="text" id="hoFromInp" value="ناظمِ مدرسہ"></div>
+          <div><label>وصول کنندہ</label><input type="text" id="hoToInp" value="مہتمم صاحب — مدرسہ اشرفیہ"></div>
         </div>
-
         <label>تفصیل / نوٹ</label>
         <input type="text" id="hoNotesInp" placeholder="مثلاً ماہانہ فیس و صدقات کی نقد حوالگی">
-
-        <label>مہتمم صاحب کے اسکرین پر دستخط (یہیں دستخط کروائیں یا بعد میں لنک بھیج کر آن لائن دستخط لیں)</label>
-        <div class="sig-wrap">
-          <canvas id="muhtamimSigCanvas"></canvas>
-        </div>
+        <label>مہتمم صاحب کے اسکرین پر دستخط</label>
+        <div class="sig-wrap"><canvas id="muhtamimSigCanvas"></canvas></div>
         <div class="grid-2">
           <button class="btn btn-outline" onclick="clearMuhtamimSig()">دستخط صاف کریں</button>
           <button class="btn btn-primary" onclick="submitMuhtamimHandover()">محفوظ کریں اور واؤچر / لنک بنائیں ✓</button>
         </div>
       </div>
-
-      <div class="card">
-        <div class="sec-head"><span>دستخط شدہ حوالگی واؤچرز</span></div>
-        <div id="hoVouchersList"></div>
-      </div>
+      <div class="card"><div class="sec-head"><span>دستخط شدہ حوالگی واؤچرز</span></div><div id="hoVouchersList"></div></div>
     </section>
 
-    <!-- TAB 5: SHOPKEEPERS / SADAQAT -->
     <section id="tab-shopkeepers" class="page">
       <div class="card">
-        <div class="sec-head">
-          <span>🏪 دکاندار / ماہانہ صدقات و زکوٰۃ</span>
-          <button class="btn btn-gold btn-sm" onclick="openNewShopkeeperModal()">+ نیا دکاندار</button>
-        </div>
+        <div class="sec-head"><span>🏪 دکاندار / ماہانہ صدقات و زکوٰۃ</span><button class="btn btn-gold btn-sm" onclick="openNewShopkeeperModal()">+ نیا دکاندار</button></div>
         <input type="text" id="skSearch" placeholder="دکاندار کا نام، دکان یا پرچی نمبر تلاش کریں..." oninput="renderShopkeepers()">
         <div id="skList"></div>
       </div>
     </section>
 
-    <!-- TAB 6: EXPENSES & SALARIES -->
     <section id="tab-khata" class="page">
       <div class="card">
         <div class="sec-head"><span>📒 مدرسہ اخراجات، تنخواہیں اور دیگر آمدن</span></div>
         <div class="grid-2">
-          <div>
-            <label>مد منتخب کریں *</label>
-            <select id="khType">
-              <option value="اخراجات">مدرسہ اخراجات (Expenses)</option>
-              <option value="تنخواہ">اساتذہ / عملہ تنخواہ (Salary)</option>
-              <option value="مہتمم وصولی">مہتمم صاحب سے وصولی</option>
-              <option value="دیگر آمدن">دیگر آمدن / عطیات</option>
-            </select>
-          </div>
-          <div>
-            <label>رقم (روپے) *</label>
-            <input type="number" id="khAmount" placeholder="0">
-          </div>
+          <div><label>مد *</label><select id="khType"><option value="اخراجات">مدرسہ اخراجات</option><option value="تنخواہ">تنخواہ</option><option value="مہتمم وصولی">مہتمم صاحب سے وصولی</option><option value="دیگر آمدن">دیگر آمدن / عطیات</option></select></div>
+          <div><label>رقم (روپے) *</label><input type="number" id="khAmount" placeholder="0"></div>
         </div>
         <div class="grid-2">
-          <div>
-            <label>نام / مد *</label>
-            <input type="text" id="khName" placeholder="مثلاً مدرس تنخواہ / بجلی بل...">
-          </div>
-          <div>
-            <label>تاریخ</label>
-            <input type="date" id="khDate">
-          </div>
+          <div><label>نام / مد *</label><input type="text" id="khName" placeholder="مثلاً بجلی بل / تنخواہ"></div>
+          <div><label>تاریخ</label><input type="date" id="khDate"></div>
         </div>
-        <label>تفصیل / نوٹ</label>
-        <input type="text" id="khNotes" placeholder="تفصیل درج کریں...">
-        <label>رسید کی تصویر (گوگل ڈرائیو میں محفوظ ہوگی — اختیاری)</label>
-        <input type="file" id="khProofFile" accept="image/*">
+        <label>تفصیل / نوٹ</label><input type="text" id="khNotes" placeholder="تفصیل درج کریں...">
+        <label>رسید کی تصویر (گوگل ڈرائیو میں محفوظ ہوگی)</label><input type="file" id="khProofFile" accept="image/*">
         <button class="btn btn-primary" onclick="submitKhataEntry()">اندراج محفوظ کریں ✓</button>
       </div>
-
-      <div class="card">
-        <div class="sec-head"><span>حالیہ اخراجات و تنخواہیں</span></div>
-        <div id="khList"></div>
-      </div>
+      <div class="card"><div class="sec-head"><span>حالیہ اخراجات و تنخواہیں</span></div><div id="khList"></div></div>
     </section>
 
-    <!-- TAB 7: STUDENTS REGISTER -->
     <section id="tab-students" class="page">
       <div class="card">
-        <div class="sec-head">
-          <span>👥 طلبہ رجسٹر (<span id="stCountLbl">0</span>)</span>
-          <button class="btn btn-gold btn-sm" onclick="openNewStudentModal()">+ نیا طالب علم</button>
-        </div>
+        <div class="sec-head"><span>👥 طلبہ رجسٹر (<span id="stCountLbl">0</span>)</span><button class="btn btn-gold btn-sm" onclick="openNewStudentModal()">+ نیا طالب علم</button></div>
         <input type="text" id="stDirSearch" placeholder="نام، ولدیت یا موبائل نمبر تلاش کریں..." oninput="renderStudentsDirectory()">
         <div id="stDirList"></div>
       </div>
     </section>
 
-    <!-- TAB 8: STUDENT 12-MONTH LEDGER -->
     <section id="tab-ledger" class="page">
-      <div class="card">
-        <div class="sec-head"><span>📋 بچے کا مکمل فیس کارڈ</span></div>
-        <input type="text" id="ledSearch" placeholder="طالب علم کا نام لکھیں..." oninput="renderLedgerSearch()">
-        <div id="ledMatches"></div>
-      </div>
+      <div class="card"><div class="sec-head"><span>📋 بچے کا مکمل فیس کارڈ</span></div><input type="text" id="ledSearch" placeholder="طالب علم کا نام لکھیں..." oninput="renderLedgerSearch()"><div id="ledMatches"></div></div>
       <div id="ledDetailCard" class="card" style="display:none;">
         <div id="ledPrintArea">
           <div style="border-bottom:2px solid var(--primary);padding-bottom:6px;margin-bottom:8px;">
@@ -648,58 +516,38 @@
       </div>
     </section>
 
-    <!-- TAB 9: REPORTS & A4 PDF (COMPACT MONTHLY SUMMARY + UNPAID STUDENTS + SHOPKEEPERS + EXTRA RECEIPTS) -->
     <section id="tab-reports" class="page">
       <div class="card">
         <div class="sec-head"><span>📑 ماہانہ مالیاتی گوشوارہ اور مختصر PDF</span></div>
-        <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">
-          ادا شدہ بچوں کے الگ نام صفحے بچانے کے لیے نہیں چھاپے جاتے؛ صرف <b>جمع شدہ فیس کی کل رقم</b>، <b>بقایا طلبہ کی فہرست</b>، <b>دکاندار صدقات</b> اور <b>اضافی رسیدیں</b> شامل ہوتی ہیں۔
-        </div>
         <div class="grid-2">
           <button class="btn btn-primary" onclick="downloadReportPdf()">📄 مختصر A4 PDF ڈاؤن لوڈ</button>
           <button class="btn btn-wa" onclick="shareMonthlySummaryWa()">📲 خلاصہ واٹس ایپ کریں</button>
         </div>
       </div>
-
       <div id="reportPrintArea" class="doc-paper">
-        <div class="doc-head">
-          <img id="repLogoImg" alt="لوگو">
-          <div>
-            <h3 style="margin:0;font-size:18px;color:var(--primary-dark);">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3>
-            <p style="margin:0;font-size:13px;color:var(--muted);" id="repHeaderSub">ماہانہ مالیاتی گوشوارہ</p>
-          </div>
-        </div>
+        <div class="doc-head"><img id="repLogoImg" alt="لوگو"><div><h3 style="margin:0;font-size:18px;color:var(--primary-dark);">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3><p style="margin:0;font-size:13px;color:var(--muted);" id="repHeaderSub">ماہانہ مالیاتی گوشوارہ</p></div></div>
         <div id="repSummaryStrip" style="background:#f2f8f7;padding:6px 10px;border-radius:8px;margin-bottom:10px;font-size:13px;"></div>
         <div id="repBodyHtml"></div>
       </div>
     </section>
 
-    <!-- TAB 10: SETTINGS -->
     <section id="tab-settings" class="page">
       <div class="card">
         <div class="sec-head"><span>🕌 مدرسے کا لوگو اور پن کوڈ</span></div>
-        <label>مدرسے کا لوگو اپ لوڈ کریں (رسیدوں، واؤچرز اور لاگ ان اسکرین پر لگ جائے گا)</label>
         <input type="file" accept="image/*" onchange="uploadMadrasaLogo(event)">
         <div class="grid-2">
           <button class="btn btn-gold" onclick="enableFingerprint()">☝️ فنگر پرنٹ فعال کریں</button>
           <button class="btn btn-red" onclick="disableFingerprint()">بند کریں</button>
         </div>
         <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
-        <label>پرانا پن کوڈ</label>
         <input type="password" id="oldPinInp" inputmode="numeric" placeholder="پرانا پن کوڈ">
-        <label>نیا پن کوڈ (کم از کم 4 ہندسے)</label>
-        <input type="password" id="newPinInp" inputmode="numeric" placeholder="نیا پن کوڈ">
+        <input type="password" id="newPinInp" inputmode="numeric" placeholder="نیا پن کوڈ (کم از کم 4 ہندسے)">
         <button class="btn btn-primary" onclick="changeAdminPin()">پن کوڈ تبدیل کریں</button>
       </div>
-
       <div class="card">
-        <div class="sec-head"><span>👁️ مہتمم صاحب کے لیے صرف مشاہدہ (Read-Only) لنک</span></div>
-        <p style="font-size:13px;color:var(--muted);margin-top:0;">
-          یہ لنک واٹس ایپ پر مہتمم صاحب کو بھیجیں؛ وہ مکمل حساب اور رسیدیں دیکھ سکیں گے مگر کوئی ریکارڈ ڈیلیٹ یا تبدیل نہیں کر سکیں گے۔
-        </p>
+        <div class="sec-head"><span>👁️ مہتمم صاحب کے لیے صرف مشاہدہ لنک</span></div>
         <button class="btn btn-wa" style="width:100%;" onclick="shareMuhtamimLink()">📤 مہتمم صاحب کو لنک شیئر کریں</button>
       </div>
-
       <div class="card">
         <div class="sec-head"><span>🔗 گوگل شیٹ کلاؤڈ لنک</span></div>
         <input type="url" id="setApiUrlInp" class="url-inp" placeholder="https://script.google.com/macros/s/.../exec">
@@ -711,7 +559,6 @@
     </section>
   </main>
 
-  <!-- BOTTOM 4 TABS -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="bnav-collect" onclick="openTab('collect')"><span>💵</span>فیس وصولی</button>
     <button class="nav-btn" id="bnav-dashboard" onclick="openTab('dashboard')"><span>📊</span>ڈیش بورڈ</button>
@@ -720,210 +567,38 @@
   </nav>
 </div>
 
-<!-- MODAL: RECEIPT -->
-<div id="receiptModal" class="modal-bg">
-  <div class="modal-box">
-    <div class="modal-top">
-      <strong>باضابطہ فیس / صدقہ رسید</strong>
-      <button class="close-x" onclick="closeReceiptAndFocusSearch()">×</button>
-    </div>
-    <div id="receiptPrintBox" class="doc-paper"></div>
-    <div class="grid-2" style="margin-top:10px;">
-      <button class="btn btn-wa" onclick="shareReceiptWa()">📲 واٹس ایپ رسید</button>
-      <button class="btn btn-sms" onclick="shareReceiptSms()">✉️ SMS ان باکس</button>
-    </div>
-    <div class="grid-2" style="margin-top:6px;">
-      <button class="btn btn-primary" onclick="downloadReceiptPdf()">📄 PDF رسید</button>
-      <button class="btn btn-gold" onclick="closeReceiptAndFocusSearch()">اگلا بچہ ⬅️</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: MUHTAMIM SIGNED VOUCHER -->
-<div id="voucherModal" class="modal-bg">
-  <div class="modal-box">
-    <div class="modal-top">
-      <strong>مہتمم صاحب حوالگی پروف واؤچر</strong>
-      <button class="close-x" onclick="closeAllModals()">×</button>
-    </div>
-    <div id="voucherPrintBox" class="doc-paper"></div>
-    <div class="grid-2" style="margin-top:10px;">
-      <button class="btn btn-primary" onclick="downloadVoucherPdf()">📄 PDF واؤچر</button>
-      <button class="btn btn-wa" onclick="shareVoucherWa()">📲 واٹس ایپ واؤچر</button>
-    </div>
-    <button class="btn btn-gold" style="width:100%;margin-top:6px;" onclick="shareRemoteSignLinkForActiveVoucher()">✍️ مہتمم صاحب کو آن لائن دستخط کے لیے لنک بھیجیں</button>
-  </div>
-</div>
-
-<!-- MODAL: MUHTAMIM REMOTE ON-SCREEN SIGNATURE (WHEN OPENED VIA SIGN LINK) -->
-<div id="remoteSignModal" class="modal-bg">
-  <div class="modal-box">
-    <div class="modal-top">
-      <strong>✍️ مہتمم صاحب — آن لائن دستخط و وصولی تصدیق</strong>
-      <button class="close-x" onclick="closeAllModals()">×</button>
-    </div>
-    <div id="remoteSignSummary" class="doc-paper" style="margin-bottom:10px;"></div>
-    <label>مہتمم صاحب یہاں انگلی سے دستخط فرمائیں *</label>
-    <div class="sig-wrap">
-      <canvas id="remoteSigCanvas"></canvas>
-    </div>
-    <div class="grid-2">
-      <button class="btn btn-outline" onclick="clearRemoteSig()">دستخط صاف کریں</button>
-      <button class="btn btn-green" onclick="submitRemoteMuhtamimSignature()">دستخط محفوظ و وصولی تصدیق ✓</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: NEW / EDIT STUDENT -->
-<div id="studentModal" class="modal-bg">
-  <div class="modal-box">
-    <div class="modal-top">
-      <strong id="smModalTitle">نیا طالب علم داخل کریں</strong>
-      <button class="close-x" onclick="closeAllModals()">×</button>
-    </div>
-    <input type="hidden" id="smId">
-    <label>طالب علم کا نام *</label>
-    <input type="text" id="smName" placeholder="مکمل نام لکھیں...">
-    <label>والد کا نام *</label>
-    <input type="text" id="smFather" placeholder="والد کا نام لکھیں...">
-    <div class="grid-2">
-      <div><label>ماہانہ فیس (روپے) *</label><input type="number" id="smFee" placeholder="1000"></div>
-      <div><label>موبائل / واٹس ایپ نمبر</label><input type="tel" id="smPhone" placeholder="03xx-xxxxxxx"></div>
-    </div>
-    <label>نوٹ / درجہ (اختیاری)</label>
-    <input type="text" id="smNotes" placeholder="مثلاً شعبہ حفظ / ناظرہ">
-    <button class="btn btn-primary" onclick="saveStudentForm()">محفوظ کریں ✓</button>
-  </div>
-</div>
-
-<!-- MODAL: NEW SHOPKEEPER -->
-<div id="shopkeeperModal" class="modal-bg">
-  <div class="modal-box">
-    <div class="modal-top">
-      <strong>نیا دکاندار / معاون شامل کریں</strong>
-      <button class="close-x" onclick="closeAllModals()">×</button>
-    </div>
-    <label>دکاندار / معاون کا نام *</label>
-    <input type="text" id="skName" placeholder="نام درج کریں...">
-    <div class="grid-2">
-      <div>
-        <label>مد / فنڈ</label>
-        <select id="skFundType">
-          <option value="صدقہ">صدقہ</option>
-          <option value="زکوٰۃ">زکوٰۃ</option>
-          <option value="عطیہ">ماہانہ عطیہ</option>
-        </select>
-      </div>
-      <div><label>ماہانہ رقم (روپے)</label><input type="number" id="skAmount" placeholder="500"></div>
-    </div>
-    <div class="grid-2">
-      <div><label>فون نمبر</label><input type="tel" id="skPhone" placeholder="03xx-xxxxxxx"></div>
-      <div><label>پرچی / رجسٹر نمبر</label><input type="text" id="skSlip" placeholder="مثلاً 12"></div>
-    </div>
-    <label>دکان / پتہ</label>
-    <input type="text" id="skNotes" placeholder="مثلاً مین بازار دریا خان">
-    <button class="btn btn-primary" onclick="saveShopkeeperForm()">محفوظ کریں ✓</button>
-  </div>
-</div>
+<!-- MODALS -->
+<div id="receiptModal" class="modal-bg"><div class="modal-box"><div class="modal-top"><strong>باضابطہ رسید</strong><button class="close-x" onclick="closeReceiptAndFocusSearch()">×</button></div><div id="receiptPrintBox" class="doc-paper"></div><div class="grid-2" style="margin-top:10px;"><button class="btn btn-wa" onclick="shareReceiptWa()">📲 واٹس ایپ</button><button class="btn btn-sms" onclick="shareReceiptSms()">✉️ SMS</button></div><div class="grid-2" style="margin-top:6px;"><button class="btn btn-primary" onclick="downloadReceiptPdf()">📄 PDF</button><button class="btn btn-gold" onclick="closeReceiptAndFocusSearch()">اگلا بچہ ⬅️</button></div></div></div>
+<div id="voucherModal" class="modal-bg"><div class="modal-box"><div class="modal-top"><strong>حوالگی واؤچر</strong><button class="close-x" onclick="closeAllModals()">×</button></div><div id="voucherPrintBox" class="doc-paper"></div><div class="grid-2" style="margin-top:10px;"><button class="btn btn-primary" onclick="downloadVoucherPdf()">📄 PDF</button><button class="btn btn-wa" onclick="shareVoucherWa()">📲 واٹس ایپ</button></div><button class="btn btn-gold" style="width:100%;margin-top:6px;" onclick="shareRemoteSignLinkForActiveVoucher()">✍️ آن لائن دستخط لنک</button></div></div>
+<div id="remoteSignModal" class="modal-bg"><div class="modal-box"><div class="modal-top"><strong>✍️ مہتمم صاحب — آن لائن دستخط</strong><button class="close-x" onclick="closeAllModals()">×</button></div><div id="remoteSignSummary" class="doc-paper" style="margin-bottom:10px;"></div><div class="sig-wrap"><canvas id="remoteSigCanvas"></canvas></div><div class="grid-2"><button class="btn btn-outline" onclick="clearRemoteSig()">صاف کریں</button><button class="btn btn-green" onclick="submitRemoteMuhtamimSignature()">تصدیق ✓</button></div></div></div>
+<div id="studentModal" class="modal-bg"><div class="modal-box"><div class="modal-top"><strong id="smModalTitle">نیا طالب علم</strong><button class="close-x" onclick="closeAllModals()">×</button></div><input type="hidden" id="smId"><label>نام *</label><input type="text" id="smName"><label>والد کا نام *</label><input type="text" id="smFather"><div class="grid-2"><div><label>فیس *</label><input type="number" id="smFee" value="1000"></div><div><label>فون</label><input type="tel" id="smPhone"></div></div><label>نوٹ</label><input type="text" id="smNotes"><button class="btn btn-primary" onclick="saveStudentForm()">محفوظ کریں ✓</button></div></div>
+<div id="shopkeeperModal" class="modal-bg"><div class="modal-box"><div class="modal-top"><strong>نیا دکاندار</strong><button class="close-x" onclick="closeAllModals()">×</button></div><label>نام *</label><input type="text" id="skName"><div class="grid-2"><div><label>مد</label><select id="skFundType"><option value="صدقہ">صدقہ</option><option value="زکوٰۃ">زکوٰۃ</option><option value="عطیہ">عطیہ</option></select></div><div><label>رقم</label><input type="number" id="skAmount" value="500"></div></div><div class="grid-2"><div><label>فون</label><input type="tel" id="skPhone"></div><div><label>پرچی نمبر</label><input type="text" id="skSlip"></div></div><label>پتہ</label><input type="text" id="skNotes"><button class="btn btn-primary" onclick="saveShopkeeperForm()">محفوظ کریں ✓</button></div></div>
 
 <script>
   var DEFAULT_LOGO_URI = "icon-192.png";
   var URDU_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
-
-  var apiUrl = '';
-  var activePin = '';
-  var userRole = 'admin';
-  var madrasaLogo = DEFAULT_LOGO_URI;
+  var apiUrl = '', activePin = '', userRole = 'admin', madrasaLogo = DEFAULT_LOGO_URI;
   var allStudents = [], allShopkeepers = [], allRecords = [];
-  var activeReceipt = null;
-  var activeVoucher = null;
-  var activeLedgerStudentId = '';
-  var urduRemStage = '1';
-  var deferredPrompt = null;
+  var activeReceipt = null, activeVoucher = null, activeLedgerStudentId = '', urduRemStage = '1', deferredPrompt = null;
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function() {});
-  }
-  window.addEventListener('beforeinstallprompt', function(e) {
-    e.preventDefault();
-    deferredPrompt = e;
-    document.getElementById('installBox').style.display = 'block';
-  });
-  async function triggerPwaInstall() {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    document.getElementById('installBox').style.display = 'none';
-  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function() {});
+  window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; document.getElementById('installBox').style.display = 'block'; });
+  async function triggerPwaInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('installBox').style.display = 'none'; }
 
-  function showLoader(v, msg) {
-    var el = document.getElementById('loader');
-    el.textContent = msg || 'براہِ کرم انتظار کریں...';
-    el.classList.toggle('hide', !v);
-  }
-  function showToast(msg) {
-    var t = document.getElementById('toast');
-    t.textContent = msg || 'محفوظ ہو گیا ✓';
-    t.style.display = 'block';
-    clearTimeout(window._tTimer);
-    window._tTimer = setTimeout(function() { t.style.display = 'none'; }, 2400);
-  }
-  function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, function(m) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
-    });
-  }
-  function fmtRs(n) {
-    return Number(n || 0).toLocaleString('en-PK') + ' روپے';
-  }
-  function todayStr() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-  function currentMonthYearLabel() {
-    var d = new Date();
-    return URDU_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
-  }
-  function formatPkWa(num) {
-    var d = String(num || '').replace(/\D/g, '');
-    if (!d) return '';
-    if (d.startsWith('0')) return '92' + d.substring(1);
-    if (d.startsWith('3')) return '92' + d;
-    return d;
-  }
+  function showLoader(v, msg) { var el = document.getElementById('loader'); el.textContent = msg || 'براہِ کرم انتظار کریں...'; el.classList.toggle('hide', !v); }
+  function showToast(msg) { var t = document.getElementById('toast'); t.textContent = msg || 'محفوظ ہو گیا ✓'; t.style.display = 'block'; clearTimeout(window._tTimer); window._tTimer = setTimeout(function() { t.style.display = 'none'; }, 2400); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function(m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]; }); }
+  function fmtRs(n) { return Number(n || 0).toLocaleString('en-PK') + ' روپے'; }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function currentMonthYearLabel() { var d = new Date(); return URDU_MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function formatPkWa(num) { var d = String(num || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('0')) return '92' + d.substring(1); if (d.startsWith('3')) return '92' + d; return d; }
 
-  function saveCache() {
-    try {
-      localStorage.setItem('ash_fee_cache_v3', JSON.stringify({
-        logoData: madrasaLogo,
-        students: allStudents,
-        shopkeepers: allShopkeepers,
-        records: allRecords
-      }));
-    } catch (e) {}
-  }
-  function loadCache() {
-    try {
-      var raw = localStorage.getItem('ash_fee_cache_v3');
-      if (!raw) return false;
-      var c = JSON.parse(raw);
-      if (c.logoData) madrasaLogo = c.logoData;
-      allStudents = c.students || [];
-      allShopkeepers = c.shopkeepers || [];
-      allRecords = c.records || [];
-      return true;
-    } catch (e) { return false; }
-  }
+  function saveCache() { try { localStorage.setItem('ash_fee_cache_v3', JSON.stringify({ logoData: madrasaLogo, students: allStudents, shopkeepers: allShopkeepers, records: allRecords })); } catch (e) {} }
+  function loadCache() { try { var raw = localStorage.getItem('ash_fee_cache_v3'); if (!raw) return false; var c = JSON.parse(raw); if (c.logoData) madrasaLogo = c.logoData; allStudents = c.students || []; allShopkeepers = c.shopkeepers || []; allRecords = c.records || []; return true; } catch (e) { return false; } }
 
   async function apiCall(action, payload) {
     if (!apiUrl) throw new Error('گوگل شیٹ لنک درج نہیں ہے۔');
-    var bodyObj = Object.assign({ action: action, pin: activePin, mode: userRole }, payload || {});
-    var resp = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(bodyObj)
-    });
+    var resp = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, pin: activePin, mode: userRole }, payload || {})) });
     if (!resp.ok) throw new Error('سرور سے رابطہ نہ ہو سکا (' + resp.status + ')');
     var data = await resp.json();
     if (!data || data.error) throw new Error((data && data.error) || 'نامعلوم خرابی');
@@ -933,13 +608,9 @@
   function initLockScreen() {
     document.getElementById('lockLogoImg').src = madrasaLogo;
     var params = new URLSearchParams(window.location.search);
-    var pApi = params.get('api');
-    var pMode = params.get('mode');
-    if (pApi && pApi.startsWith('https://script.google.com/')) {
-      localStorage.setItem('ash_api_url', pApi.trim());
-    }
+    var pApi = params.get('api'), pMode = params.get('mode');
+    if (pApi && pApi.startsWith('https://script.google.com/')) localStorage.setItem('ash_api_url', pApi.trim());
     userRole = (pMode === 'viewer') ? 'viewer' : (pMode === 'sign' ? 'sign' : 'admin');
-
     apiUrl = (localStorage.getItem('ash_api_url') || '').trim();
     document.getElementById('setupUrlBox').style.display = 'block';
     document.getElementById('pinBox').style.display = 'block';
@@ -947,21 +618,13 @@
     var hasBio = localStorage.getItem('ash_bio_on') === '1' && localStorage.getItem('ash_bio_pin');
     document.getElementById('bioBtn').style.display = hasBio ? 'block' : 'none';
   }
-
-  function showUrlBoxOnLock() {
-    document.getElementById('setupApiUrlInp').value = apiUrl;
-    document.getElementById('setupUrlBox').style.display = 'block';
-  }
+  function showUrlBoxOnLock() { document.getElementById('setupApiUrlInp').value = apiUrl; document.getElementById('setupUrlBox').style.display = 'block'; }
   function saveCloudUrlFromLock() {
     var u = document.getElementById('setupApiUrlInp').value.trim();
     if (!u.startsWith('https://script.google.com/')) { alert('درست گوگل شیٹ لنک پیسٹ کریں۔'); return; }
-    apiUrl = u;
-    localStorage.setItem('ash_api_url', u);
-    document.getElementById('setupUrlBox').style.display = 'none';
-    document.getElementById('pinBox').style.display = 'block';
+    apiUrl = u; localStorage.setItem('ash_api_url', u);
     showToast('کلاؤڈ شیٹ جڑ گئی ✓');
   }
-
   async function unlockApp() {
     var pin = document.getElementById('lockPinInp').value.trim();
     if (!pin) { alert('براہِ کرم پن کوڈ درج کریں۔'); return; }
@@ -970,89 +633,35 @@
     try {
       var res = await apiCall('unlockAndLoad', { pin: pin });
       if (res.logoData) madrasaLogo = res.logoData;
-      allStudents = res.students || [];
-      allShopkeepers = res.shopkeepers || [];
-      allRecords = res.records || [];
+      allStudents = res.students || []; allShopkeepers = res.shopkeepers || []; allRecords = res.records || [];
       if (res.role) userRole = res.role;
-      saveCache();
-      enterWorkspace();
+      saveCache(); enterWorkspace();
     } catch (err) {
-      if (!navigator.onLine && loadCache()) {
-        enterWorkspace();
-        showToast('آف لائن ریکارڈ کھل گیا');
-      } else {
-        activePin = '';
-        alert(err.message || 'پن کوڈ یا کنکشن میں خرابی');
-      }
-    } finally {
-      showLoader(false);
-    }
+      if (!navigator.onLine && loadCache()) { enterWorkspace(); showToast('آف لائن ریکارڈ کھل گیا'); }
+      else { activePin = ''; alert(err.message || 'پن کوڈ یا کنکشن میں خرابی'); }
+    } finally { showLoader(false); }
   }
+  function enterWorkspace() { document.getElementById('lockPinInp').value = ''; document.getElementById('lockScreen').classList.add('unlocked'); document.getElementById('appShell').classList.add('ready'); initWorkspace(); openRemoteSignModalIfNeeded(); }
+  function lockAppNow() { activePin = ''; document.getElementById('appShell').classList.remove('ready'); document.getElementById('lockScreen').classList.remove('unlocked'); initLockScreen(); }
 
-  function enterWorkspace() {
-    document.getElementById('lockPinInp').value = '';
-    document.getElementById('lockScreen').classList.add('unlocked');
-    document.getElementById('appShell').classList.add('ready');
-    initWorkspace();
-    openRemoteSignModalIfNeeded();
-  }
-
-  function lockAppNow() {
-    activePin = '';
-    document.getElementById('appShell').classList.remove('ready');
-    document.getElementById('lockScreen').classList.remove('unlocked');
-    initLockScreen();
-  }
-
-  function bufToB64(buf) {
-    var b = new Uint8Array(buf), s = '';
-    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-    return btoa(s);
-  }
-  function b64ToBuf(b64) {
-    var s = atob(b64), a = new Uint8Array(s.length);
-    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
-    return a.buffer;
-  }
+  function bufToB64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function b64ToBuf(b64) { var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }
   async function enableFingerprint() {
     if (!window.PublicKeyCredential || !navigator.credentials) { alert('فنگر پرنٹ سپورٹ دستیاب نہیں۔'); return; }
     try {
-      var ch = new Uint8Array(32); crypto.getRandomValues(ch);
-      var uid = new Uint8Array(16); crypto.getRandomValues(uid);
-      var cred = await navigator.credentials.create({
-        publicKey: {
-          challenge: ch,
-          rp: { name: 'مدرسہ اشرفیہ حساب', id: window.location.hostname },
-          user: { id: uid, name: 'admin@ashrafia', displayName: 'ناظم مدرسہ' },
-          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
-          timeout: 60000
-        }
-      });
-      localStorage.setItem('ash_bio_cred', bufToB64(cred.rawId));
-      localStorage.setItem('ash_bio_pin', btoa(activePin));
-      localStorage.setItem('ash_bio_on', '1');
+      var ch = new Uint8Array(32); crypto.getRandomValues(ch); var uid = new Uint8Array(16); crypto.getRandomValues(uid);
+      var cred = await navigator.credentials.create({ publicKey: { challenge: ch, rp: { name: 'مدرسہ اشرفیہ حساب', id: window.location.hostname }, user: { id: uid, name: 'admin@ashrafia', displayName: 'ناظم مدرسہ' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' }, timeout: 60000 } });
+      localStorage.setItem('ash_bio_cred', bufToB64(cred.rawId)); localStorage.setItem('ash_bio_pin', btoa(activePin)); localStorage.setItem('ash_bio_on', '1');
       alert('✅ فنگر پرنٹ لاک فعال ہو گیا!');
     } catch (e) { alert('خرابی: ' + e.message); }
   }
-  function disableFingerprint() {
-    localStorage.removeItem('ash_bio_cred'); localStorage.removeItem('ash_bio_pin'); localStorage.removeItem('ash_bio_on');
-    showToast('فنگر پرنٹ بند کر دیا گیا');
-  }
+  function disableFingerprint() { localStorage.removeItem('ash_bio_cred'); localStorage.removeItem('ash_bio_pin'); localStorage.removeItem('ash_bio_on'); showToast('فنگر پرنٹ بند کر دیا گیا'); }
   async function unlockWithFingerprint() {
     try {
-      var cid = localStorage.getItem('ash_bio_cred'), pB = localStorage.getItem('ash_bio_pin');
-      if (!cid || !pB) return;
+      var cid = localStorage.getItem('ash_bio_cred'), pB = localStorage.getItem('ash_bio_pin'); if (!cid || !pB) return;
       var ch = new Uint8Array(32); crypto.getRandomValues(ch);
-      await navigator.credentials.get({
-        publicKey: {
-          challenge: ch, rpId: window.location.hostname,
-          allowCredentials: [{ id: b64ToBuf(cid), type: 'public-key' }],
-          userVerification: 'required', timeout: 60000
-        }
-      });
-      document.getElementById('lockPinInp').value = atob(pB);
-      unlockApp();
+      await navigator.credentials.get({ publicKey: { challenge: ch, rpId: window.location.hostname, allowCredentials: [{ id: b64ToBuf(cid), type: 'public-key' }], userVerification: 'required', timeout: 60000 } });
+      document.getElementById('lockPinInp').value = atob(pB); unlockApp();
     } catch (e) { alert('فنگر پرنٹ تصدیق نہ ہو سکی۔'); }
   }
 
@@ -1062,1263 +671,210 @@
     if (document.getElementById('remSheetLogoImg')) document.getElementById('remSheetLogoImg').src = madrasaLogo;
     document.getElementById('setApiUrlInp').value = apiUrl;
     document.getElementById('roleBadgeTxt').textContent = userRole === 'viewer' ? 'مہتمم صاحب (صرف مشاہدہ)' : 'منتظمِ اعلیٰ (مکمل اختیار)';
-
-    var curY = new Date().getFullYear();
-    var yHtml = '';
+    var curY = new Date().getFullYear(), yHtml = '';
     for (var y = 2026; y <= Math.max(2040, curY + 10); y++) yHtml += '<option value="' + y + '">' + y + '</option>';
-    document.getElementById('dashYear').innerHTML = yHtml;
-    document.getElementById('dashYear').value = String(curY);
-
+    document.getElementById('dashYear').innerHTML = yHtml; document.getElementById('dashYear').value = String(curY);
     var mHtml = URDU_MONTHS.map(function(m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
-    document.getElementById('dashMonth').innerHTML = mHtml;
-    document.getElementById('dashMonth').value = URDU_MONTHS[new Date().getMonth()];
-
+    document.getElementById('dashMonth').innerHTML = mHtml; document.getElementById('dashMonth').value = URDU_MONTHS[new Date().getMonth()];
     var rfMonthHtml = '';
-    for (var yy = curY; yy <= curY + 1; yy++) {
-      URDU_MONTHS.forEach(function(mm) {
-        var lbl = mm + ' ' + yy;
-        rfMonthHtml += '<option value="' + lbl + '">' + lbl + '</option>';
-      });
-    }
-    document.getElementById('rfMonth').innerHTML = rfMonthHtml;
-    document.getElementById('rfMonth').value = currentMonthYearLabel();
-
-    var td = todayStr();
-    document.getElementById('rfDate').value = td;
-    document.getElementById('khDate').value = td;
-    document.getElementById('hoDateInp').value = td;
-
-    initMuhtamimSigPad();
-    refreshAll();
-    setTimeout(function() {
-      var inp = document.getElementById('rapidStudentSearch');
-      if (inp) inp.focus();
-    }, 150);
+    for (var yy = curY; yy <= curY + 1; yy++) URDU_MONTHS.forEach(function(mm) { var lbl = mm + ' ' + yy; rfMonthHtml += '<option value="' + lbl + '">' + lbl + '</option>'; });
+    document.getElementById('rfMonth').innerHTML = rfMonthHtml; document.getElementById('rfMonth').value = currentMonthYearLabel();
+    var td = todayStr(); document.getElementById('rfDate').value = td; document.getElementById('khDate').value = td; document.getElementById('hoDateInp').value = td;
+    initMuhtamimSigPad(); refreshAll();
   }
 
   function refreshAll() {
-    var activeMonthLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    document.getElementById('rapidActiveMonthLbl').textContent = activeMonthLabel;
-    renderRapidSearch();
-    renderRecentFees();
-    renderDashboard();
-    setUrduRemStage(urduRemStage, true);
-    renderHandoverVouchers();
-    renderShopkeepers();
-    renderKhataHistory();
-    renderStudentsDirectory();
-    renderLedgerSearch();
-    renderReportTable();
+    document.getElementById('rapidActiveMonthLbl').textContent = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
+    renderRapidSearch(); renderRecentFees(); renderDashboard(); setUrduRemStage(urduRemStage, true);
+    renderHandoverVouchers(); renderShopkeepers(); renderKhataHistory(); renderStudentsDirectory(); renderLedgerSearch(); renderReportTable();
   }
-
-  function toggleDrawer(open) {
-    document.getElementById('drawerBg').classList.toggle('open', open);
-    document.getElementById('sideDrawer').classList.toggle('open', open);
-  }
+  function toggleDrawer(open) { document.getElementById('drawerBg').classList.toggle('open', open); document.getElementById('sideDrawer').classList.toggle('open', open); }
   function openTab(id) {
     toggleDrawer(false);
     document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
-    var sec = document.getElementById('tab-' + id);
-    if (sec) sec.classList.add('active');
+    var sec = document.getElementById('tab-' + id); if (sec) sec.classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
-    var bn = document.getElementById('bnav-' + id);
-    if (bn) bn.classList.add('active');
-    if (id === 'collect') {
-      setTimeout(function() { document.getElementById('rapidStudentSearch').focus(); }, 100);
-    }
-    if (id === 'handover') {
-      resizeMuhtamimCanvas();
-      renderHandoverVouchers();
-    }
+    var bn = document.getElementById('bnav-' + id); if (bn) bn.classList.add('active');
+    if (id === 'handover') { resizeMuhtamimCanvas(); renderHandoverVouchers(); }
     window.scrollTo(0, 0);
   }
-  function closeAllModals() {
-    document.querySelectorAll('.modal-bg').forEach(function(m) { m.classList.remove('show'); });
-  }
+  function closeAllModals() { document.querySelectorAll('.modal-bg').forEach(function(m) { m.classList.remove('show'); }); }
+  function activeStudents() { return allStudents.filter(function(s) { return s.status !== 'Left'; }); }
+  function isFeePaidForMonth(st, monthLabel) { return allRecords.some(function(r) { return (r.type === 'فیس' || r.type.toLowerCase() === 'fee') && r.name === st.name && r.month === monthLabel && Number(r.amount) > 0; }); }
 
-  function activeStudents() {
-    return allStudents.filter(function(s) { return s.status !== 'Left'; });
-  }
-
-  function isFeePaidForMonth(st, monthLabel) {
-    return allRecords.some(function(r) {
-      return (r.type === 'فیس' || r.type.toLowerCase() === 'fee') &&
-             r.name === st.name &&
-             r.month === monthLabel &&
-             Number(r.amount) > 0;
-    });
-  }
-
-  // --- 1. RAPID LIVE-SEARCH FEE COLLECTION ---
   function renderRapidSearch() {
     var q = (document.getElementById('rapidStudentSearch').value || '').toLowerCase().trim();
-    var activeMonthLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var sts = activeStudents();
-
-    var matched = sts.filter(function(st) {
-      if (!q) return true;
-      return (st.name + ' ' + st.fatherName + ' ' + st.id + ' ' + st.phone + ' ' + st.notes).toLowerCase().indexOf(q) > -1;
-    });
-
+    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
+    var matched = activeStudents().filter(function(st) { return !q || (st.name + ' ' + st.fatherName + ' ' + st.id + ' ' + st.phone + ' ' + st.notes).toLowerCase().indexOf(q) > -1; });
     var box = document.getElementById('rapidSearchResults');
-    if (!matched.length) {
-      box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:8px;">اس نام کا کوئی طالب علم نہیں ملا — اوپر "+ نیا طالب علم" سے شامل کریں۔</div>';
-      return;
-    }
-
-    var sliceLimit = q ? 20 : 8;
-    box.innerHTML = matched.slice(0, sliceLimit).map(function(st) {
-      var paid = isFeePaidForMonth(st, activeMonthLabel);
-      var badge = paid
-        ? '<span class="badge badge-green">✓ جمع شدہ</span>'
-        : '<span class="badge badge-red">باقی (' + (st.monthlyFee || 0) + ')</span>';
-      return '<div class="st-card-row" onclick="selectStudentForRapidFee(\'' + esc(st.id) + '\')">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-          '<div><b>' + esc(st.name) + '</b> <span style="font-size:13px;color:var(--muted);">ولد ' + esc(st.fatherName) + '</span></div>' +
-          badge +
-        '</div>' +
-        '<div style="font-size:12px;color:var(--primary);">ماہانہ فیس: <b>' + fmtRs(st.monthlyFee) + '</b>' +
-          (st.notes ? (' | ' + esc(st.notes)) : '') + '</div>' +
-      '</div>';
+    if (!matched.length) { box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:8px;">کوئی طالب علم نہیں ملا۔</div>'; return; }
+    box.innerHTML = matched.slice(0, q ? 20 : 8).map(function(st) {
+      var paid = isFeePaidForMonth(st, mLabel);
+      return '<div class="st-card-row" onclick="selectStudentForRapidFee(\'' + esc(st.id) + '\')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><b>' + esc(st.name) + '</b> <span style="font-size:13px;color:var(--muted);">ولد ' + esc(st.fatherName) + '</span></div>' + (paid ? '<span class="badge badge-green">✓ جمع شدہ</span>' : '<span class="badge badge-red">باقی (' + (st.monthlyFee || 0) + ')</span>') + '</div><div style="font-size:12px;color:var(--primary);">ماہانہ فیس: <b>' + fmtRs(st.monthlyFee) + '</b></div></div>';
     }).join('');
   }
-
   function selectStudentForRapidFee(stId) {
-    if (userRole === 'viewer') { alert('صرف مشاہدہ موڈ میں فیس درج نہیں کی جا سکتی۔'); return; }
-    var st = allStudents.find(function(x) { return x.id === stId; });
-    if (!st) return;
-
-    var activeMonthLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    document.getElementById('rfStudentId').value = st.id;
-    document.getElementById('rfStudentName').value = st.name;
-    document.getElementById('rfFatherName').value = st.fatherName;
-    document.getElementById('rfPhone').value = st.phone || '';
-    document.getElementById('rfStudentTitle').textContent = st.name + ' ولد ' + st.fatherName;
-    document.getElementById('rfStudentIdBadge').textContent = st.id;
-    document.getElementById('rfMonth').value = activeMonthLabel;
-    document.getElementById('rfMonthlyFee').value = st.monthlyFee || 0;
-    document.getElementById('rfPaidAmount').value = st.monthlyFee || 0;
-    document.getElementById('rfBalanceDue').value = 0;
-    document.getElementById('rfNotes').value = '';
-
-    var card = document.getElementById('rapidFeeCard');
-    card.style.display = 'block';
-    card.scrollIntoView({ behavior: 'smooth' });
+    if (userRole === 'viewer') return;
+    var st = allStudents.find(function(x) { return x.id === stId; }); if (!st) return;
+    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
+    document.getElementById('rfStudentId').value = st.id; document.getElementById('rfStudentName').value = st.name; document.getElementById('rfFatherName').value = st.fatherName; document.getElementById('rfPhone').value = st.phone || '';
+    document.getElementById('rfStudentTitle').textContent = st.name + ' ولد ' + st.fatherName; document.getElementById('rfStudentIdBadge').textContent = st.id;
+    document.getElementById('rfMonth').value = mLabel; document.getElementById('rfMonthlyFee').value = st.monthlyFee || 0; document.getElementById('rfPaidAmount').value = st.monthlyFee || 0; document.getElementById('rfBalanceDue').value = 0; document.getElementById('rfNotes').value = '';
+    document.getElementById('rapidFeeCard').style.display = 'block';
   }
-
-  function recalcRapidFee() {
-    var fee = Number(document.getElementById('rfMonthlyFee').value) || 0;
-    document.getElementById('rfPaidAmount').value = fee;
-    document.getElementById('rfBalanceDue').value = 0;
-  }
-
-  function recalcRapidBalance() {
-    var fee = Number(document.getElementById('rfMonthlyFee').value) || 0;
-    var paid = Number(document.getElementById('rfPaidAmount').value) || 0;
-    document.getElementById('rfBalanceDue').value = Math.max(0, fee - paid);
-  }
-
-  function cancelRapidFee() {
-    document.getElementById('rapidFeeCard').style.display = 'none';
-    var inp = document.getElementById('rapidStudentSearch');
-    inp.value = '';
-    renderRapidSearch();
-    inp.focus();
-  }
-
+  function recalcRapidFee() { var fee = Number(document.getElementById('rfMonthlyFee').value) || 0; document.getElementById('rfPaidAmount').value = fee; document.getElementById('rfBalanceDue').value = 0; }
+  function recalcRapidBalance() { var fee = Number(document.getElementById('rfMonthlyFee').value) || 0; var paid = Number(document.getElementById('rfPaidAmount').value) || 0; document.getElementById('rfBalanceDue').value = Math.max(0, fee - paid); }
+  function cancelRapidFee() { document.getElementById('rapidFeeCard').style.display = 'none'; document.getElementById('rapidStudentSearch').value = ''; renderRapidSearch(); }
   async function submitRapidFee() {
-    var paid = Number(document.getElementById('rfPaidAmount').value) || 0;
-    if (paid <= 0) { alert('براہِ کرم وصول شدہ رقم درج کریں۔'); return; }
-
-    var rec = {
-      id: 'REC-' + new Date().getTime(),
-      date: document.getElementById('rfDate').value || todayStr(),
-      type: 'فیس',
-      name: document.getElementById('rfStudentName').value,
-      subInfo: 'ولد ' + document.getElementById('rfFatherName').value,
-      month: document.getElementById('rfMonth').value,
-      receiptNo: 'ASH-' + (101 + allRecords.length),
-      amount: paid,
-      balanceDue: Number(document.getElementById('rfBalanceDue').value) || 0,
-      notes: document.getElementById('rfNotes').value.trim(),
-      phone: document.getElementById('rfPhone').value
-    };
-
-    allRecords.push(rec);
-    saveCache();
-    document.getElementById('rapidFeeCard').style.display = 'none';
-    document.getElementById('rapidStudentSearch').value = '';
-    refreshAll();
-    openReceiptModal(rec);
-
-    try {
-      var res = await apiCall('saveRecord', { record: rec });
-      if (res.records) allRecords = res.records;
-      if (res.savedRecord) {
-        activeReceipt = Object.assign({}, res.savedRecord, { phone: rec.phone });
-        renderReceiptHtml(activeReceipt);
-      }
-      saveCache();
-      refreshAll();
-      showToast('فیس محفوظ ہو گئی ✓');
-    } catch (e) {
-      showToast('مقامی طور پر محفوظ ہو گئی');
-    }
+    var paid = Number(document.getElementById('rfPaidAmount').value) || 0; if (paid <= 0) { alert('رقم درج کریں۔'); return; }
+    var rec = { id: 'REC-' + Date.now(), date: document.getElementById('rfDate').value || todayStr(), type: 'فیس', name: document.getElementById('rfStudentName').value, subInfo: 'ولد ' + document.getElementById('rfFatherName').value, month: document.getElementById('rfMonth').value, receiptNo: 'ASH-' + (101 + allRecords.length), amount: paid, balanceDue: Number(document.getElementById('rfBalanceDue').value) || 0, notes: document.getElementById('rfNotes').value.trim(), phone: document.getElementById('rfPhone').value };
+    allRecords.push(rec); saveCache(); document.getElementById('rapidFeeCard').style.display = 'none'; refreshAll(); openReceiptModal(rec);
+    try { var res = await apiCall('saveRecord', { record: rec }); if (res.records) allRecords = res.records; saveCache(); refreshAll(); } catch (e) {}
   }
-
   function renderRecentFees() {
     var feeRecs = allRecords.filter(function(r) { return r.type === 'فیس' || r.type.toLowerCase() === 'fee'; }).slice().reverse();
     document.getElementById('recentFeeCountBadge').textContent = feeRecs.length;
-    document.getElementById('recentFeesList').innerHTML = feeRecs.slice(0, 12).map(function(r) {
-      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13.5px;">' +
-        '<div><b>' + esc(r.name) + '</b> <span style="font-size:12px;color:var(--muted);">(' + esc(r.month) + ')</span><br>' +
-        '<span style="color:var(--green);font-weight:bold;">' + fmtRs(r.amount) + '</span>' +
-        (r.balanceDue > 0 ? (' | <span style="color:var(--red);">بقایا: ' + fmtRs(r.balanceDue) + '</span>') : '') + '</div>' +
-        '<button class="btn btn-sm btn-outline" onclick=\'openReceiptModal(' + JSON.stringify(r).replace(/'/g, "&#39;") + ')\'>رسید</button>' +
-      '</div>';
-    }).join('') || '<div style="color:var(--muted);text-align:center;">ابھی کوئی فیس درج نہیں ہوئی۔</div>';
+    document.getElementById('recentFeesList').innerHTML = feeRecs.slice(0, 12).map(function(r) { return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13.5px;"><div><b>' + esc(r.name) + '</b> (' + esc(r.month) + ')<br><span style="color:var(--green);font-weight:bold;">' + fmtRs(r.amount) + '</span></div><button class="btn btn-sm btn-outline" onclick=\'openReceiptModal(' + JSON.stringify(r).replace(/'/g, "&#39;") + ')\'>رسید</button></div>'; }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی فیس نہیں۔</div>';
   }
-
   function renderReceiptHtml(r) {
-    document.getElementById('receiptPrintBox').innerHTML =
-      '<div class="doc-head">' +
-        '<img src="' + madrasaLogo + '" alt="لوگو">' +
-        '<div><h3 style="margin:0;font-size:17px;color:var(--primary-dark);">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3>' +
-        '<p style="margin:0;font-size:12px;color:var(--muted);">باضابطہ وصولی رسید</p></div>' +
-      '</div>' +
-      '<div class="doc-row"><span>رسید نمبر:</span><b>' + esc(r.receiptNo || '—') + '</b></div>' +
-      '<div class="doc-row"><span>تاریخ:</span><b>' + esc(r.date) + '</b></div>' +
-      '<div class="doc-row"><span>مد:</span><b>' + esc(r.type) + '</b></div>' +
-      '<div class="doc-row"><span>نام:</span><b>' + esc(r.name) + ' ' + esc(r.subInfo || '') + '</b></div>' +
-      (r.month ? '<div class="doc-row"><span>مہینہ:</span><b>' + esc(r.month) + '</b></div>' : '') +
-      '<div class="doc-row" style="background:var(--gold-soft);padding:5px 6px;border-radius:6px;"><span><b>وصول شدہ رقم:</b></span><b style="color:var(--green);font-size:16px;">' + fmtRs(r.amount) + '</b></div>' +
-      (r.balanceDue > 0 ? '<div class="doc-row"><span>بقایا رقم:</span><b style="color:var(--red);">' + fmtRs(r.balanceDue) + '</b></div>' : '') +
-      (r.notes ? '<div class="doc-row"><span>تفصیل:</span><span>' + esc(r.notes) + '</span></div>' : '');
+    document.getElementById('receiptPrintBox').innerHTML = '<div class="doc-head"><img src="' + madrasaLogo + '" alt="لوگو"><div><h3 style="margin:0;font-size:17px;color:var(--primary-dark);">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3><p style="margin:0;font-size:12px;color:var(--muted);">باضابطہ وصولی رسید</p></div></div><div class="doc-row"><span>رسید:</span><b>' + esc(r.receiptNo || '—') + '</b></div><div class="doc-row"><span>تاریخ:</span><b>' + esc(r.date) + '</b></div><div class="doc-row"><span>نام:</span><b>' + esc(r.name) + ' ' + esc(r.subInfo || '') + '</b></div><div class="doc-row"><span>مہینہ:</span><b>' + esc(r.month || '') + '</b></div><div class="doc-row" style="background:var(--gold-soft);padding:5px 6px;border-radius:6px;"><span><b>رقم:</b></span><b style="color:var(--green);">' + fmtRs(r.amount) + '</b></div>';
   }
+  function openReceiptModal(r) { activeReceipt = Object.assign({}, r); renderReceiptHtml(activeReceipt); document.getElementById('receiptModal').classList.add('show'); }
+  function closeReceiptAndFocusSearch() { closeAllModals(); document.getElementById('rapidStudentSearch').value = ''; renderRapidSearch(); }
+  function buildReceiptText(r) { return ['السلام علیکم', 'مدرسہ اشرفیہ تجوید القرآن دریا خان', 'رسید: ' + (r.receiptNo || '-') + ' | تاریخ: ' + r.date, 'نام: ' + r.name + ' (' + (r.month || '') + ')', 'رقم: ' + fmtRs(r.amount)].join('\n'); }
+  function shareReceiptWa() { if (!activeReceipt) return; var wa = formatPkWa(activeReceipt.phone); window.open(wa ? ('https://wa.me/' + wa + '?text=' + encodeURIComponent(buildReceiptText(activeReceipt))) : ('https://wa.me/?text=' + encodeURIComponent(buildReceiptText(activeReceipt))), '_blank'); }
+  function shareReceiptSms() { if (!activeReceipt) return; window.location.href = 'sms:' + String(activeReceipt.phone || '').replace(/[^\d+]/g, '') + '?body=' + encodeURIComponent(buildReceiptText(activeReceipt)); }
+  async function downloadReceiptPdf() { if (!activeReceipt) return; var c = await html2canvas(document.getElementById('receiptPrintBox'), { scale: 2, backgroundColor: '#ffffff' }); var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' }); pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 8, 8, 132, (c.height * 132) / c.width); pdf.save('Receipt_' + (activeReceipt.receiptNo || 'ASH') + '.pdf'); }
 
-  function openReceiptModal(r) {
-    var st = allStudents.find(function(x) { return x.name === r.name; }) || {};
-    var sk = allShopkeepers.find(function(x) { return x.name === r.name; }) || {};
-    activeReceipt = Object.assign({}, r, { phone: r.phone || st.phone || sk.phone || '' });
-    renderReceiptHtml(activeReceipt);
-    document.getElementById('receiptModal').classList.add('show');
-  }
-
-  function closeReceiptAndFocusSearch() {
-    closeAllModals();
-    var inp = document.getElementById('rapidStudentSearch');
-    if (inp) { inp.value = ''; renderRapidSearch(); inp.focus(); }
-  }
-
-  function buildReceiptText(r) {
-    return [
-      'السلام علیکم ورحمۃ اللہ',
-      'مدرسہ اشرفیہ تجوید القرآن دریا خان (ضلع بھکر)',
-      'رسید نمبر: ' + (r.receiptNo || '-') + ' | تاریخ: ' + r.date,
-      'مد: ' + r.type + ' | نام: ' + r.name + ' ' + (r.subInfo || ''),
-      r.month ? ('مہینہ: ' + r.month) : '',
-      'وصول شدہ رقم: ' + fmtRs(r.amount),
-      r.balanceDue > 0 ? ('بقایا رقم: ' + fmtRs(r.balanceDue)) : '',
-      'جزاک اللہ خیراً'
-    ].filter(Boolean).join('\n');
-  }
-
-  function shareReceiptWa() {
-    if (!activeReceipt) return;
-    var wa = formatPkWa(activeReceipt.phone);
-    var txt = encodeURIComponent(buildReceiptText(activeReceipt));
-    window.open(wa ? ('https://wa.me/' + wa + '?text=' + txt) : ('https://wa.me/?text=' + txt), '_blank');
-  }
-  function shareReceiptSms() {
-    if (!activeReceipt) return;
-    var num = String(activeReceipt.phone || '').replace(/[^\d+]/g, '');
-    window.location.href = 'sms:' + num + '?body=' + encodeURIComponent(buildReceiptText(activeReceipt));
-  }
-  async function downloadReceiptPdf() {
-    if (!activeReceipt) return;
-    showLoader(true, 'PDF رسید تیار ہو رہی ہے...');
-    try {
-      var canvas = await html2canvas(document.getElementById('receiptPrintBox'), { scale: 2, backgroundColor: '#ffffff' });
-      var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
-      var w = 132, h = (canvas.height * w) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 8, 8, w, h);
-      pdf.save('Receipt_' + (activeReceipt.receiptNo || 'ASH') + '.pdf');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
-
-  // --- 2. DASHBOARD ---
   function computeCashStats() {
-    var m = document.getElementById('dashMonth').value;
-    var y = document.getElementById('dashYear').value;
-    var mLabel = m + ' ' + y;
-
-    var feeColl = 0, sadaqatColl = 0, expSal = 0, muhtamimOut = 0, otherIn = 0;
-    var totalInAll = 0, totalOutAll = 0;
-
+    var m = document.getElementById('dashMonth').value, y = document.getElementById('dashYear').value, mLabel = m + ' ' + y;
+    var feeColl = 0, sadaqatColl = 0, expSal = 0, muhtamimOut = 0, otherIn = 0, totalInAll = 0, totalOutAll = 0;
     allRecords.forEach(function(r) {
       var amt = Number(r.amount) || 0;
-      if (r.type === 'تنخواہ' || r.type === 'اخراجات' || r.type === 'مہتمم حوالگی') totalOutAll += amt;
-      else totalInAll += amt;
-
+      if (r.type === 'تنخواہ' || r.type === 'اخراجات' || r.type === 'مہتمم حوالگی') totalOutAll += amt; else totalInAll += amt;
       var inPeriod = (r.month === mLabel) || (String(r.date || '').indexOf(y + '-' + String(URDU_MONTHS.indexOf(m) + 1).padStart(2, '0')) === 0);
       if (!inPeriod) return;
       if (r.type === 'فیس' || r.type.toLowerCase() === 'fee') feeColl += amt;
       else if (r.type === 'صدقہ' || r.type === 'زکوٰۃ') sadaqatColl += amt;
       else if (r.type === 'تنخواہ' || r.type === 'اخراجات') expSal += amt;
       else if (r.type === 'مہتمم حوالگی') muhtamimOut += amt;
-      else if (r.type === 'مہتمم وصولی' || r.type === 'دیگر آمدن') otherIn += amt;
+      else otherIn += amt;
     });
-
-    return {
-      mLabel: mLabel,
-      feeColl: feeColl,
-      sadaqatColl: sadaqatColl,
-      expSal: expSal,
-      muhtamimOut: muhtamimOut,
-      otherIn: otherIn,
-      netCashAll: totalInAll - totalOutAll
-    };
+    return { mLabel: mLabel, feeColl: feeColl, sadaqatColl: sadaqatColl, expSal: expSal, muhtamimOut: muhtamimOut, otherIn: otherIn, netCashAll: totalInAll - totalOutAll };
   }
-
   function renderDashboard() {
-    var s = computeCashStats();
-    var sts = activeStudents();
-    var dueCnt = 0, dueSum = 0;
-    sts.forEach(function(st) {
-      if (!isFeePaidForMonth(st, s.mLabel)) {
-        dueCnt++;
-        dueSum += (Number(st.monthlyFee) || 0);
-      }
-    });
-
-    document.getElementById('kpiFeeColl').textContent = fmtRs(s.feeColl);
-    document.getElementById('kpiFeeDue').textContent = fmtRs(dueSum);
-    document.getElementById('kpiSadaqat').textContent = fmtRs(s.sadaqatColl);
-    document.getElementById('kpiExpSal').textContent = fmtRs(s.expSal);
-    document.getElementById('kpiMuhtamim').textContent = fmtRs(s.muhtamimOut);
-    document.getElementById('kpiNetCash').textContent = fmtRs(s.netCashAll);
-
+    var s = computeCashStats(), dueCnt = 0, dueSum = 0;
+    activeStudents().forEach(function(st) { if (!isFeePaidForMonth(st, s.mLabel)) { dueCnt++; dueSum += (Number(st.monthlyFee) || 0); } });
+    document.getElementById('kpiFeeColl').textContent = fmtRs(s.feeColl); document.getElementById('kpiFeeDue').textContent = fmtRs(dueSum);
+    document.getElementById('kpiSadaqat').textContent = fmtRs(s.sadaqatColl); document.getElementById('kpiExpSal').textContent = fmtRs(s.expSal);
+    document.getElementById('kpiMuhtamim').textContent = fmtRs(s.muhtamimOut); document.getElementById('kpiNetCash').textContent = fmtRs(s.netCashAll);
     var banner = document.getElementById('dueAlertBanner');
-    if (dueCnt > 0) {
-      banner.style.display = 'block';
-      document.getElementById('dueAlertDesc').textContent = s.mLabel + ' میں ' + dueCnt + ' طلبہ کی فیس (' + fmtRs(dueSum) + ') ابھی باقی ہے۔';
-    } else {
-      banner.style.display = 'none';
-    }
+    if (dueCnt > 0) { banner.style.display = 'block'; document.getElementById('dueAlertDesc').textContent = s.mLabel + ' میں ' + dueCnt + ' طلبہ کی فیس (' + fmtRs(dueSum) + ') باقی ہے۔'; } else banner.style.display = 'none';
   }
 
-  // --- 3. POLITE & RESPECTFUL URDU REMINDERS (NO FINE/PENALTY WORDING) ---
   function buildPoliteUrduReminderText(stage, stName, fatherName, monthLabel, amountStr) {
-    if (stage === '1') {
-      return 'السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحترم جناب ' + fatherName + ' صاحب!\nمدرسہ اشرفیہ تجوید القرآن دریا خان (ضلع بھکر) کی جانب سے نہایت ادب و احترام کے ساتھ اطلاع دی جاتی ہے کہ آپ کے عزیز فرزند *' + stName + '* کی ماہ *' + monthLabel + '* کی ماہانہ فیس مبلغ *' + amountStr + '* واجب الادا ہے۔\nآپ سے مؤدبانہ گزارش ہے کہ اپنی سہولت کے مطابق جلد از جلد یہ فیس جمع کروا کر مدرسے کے تعلیمی و انتظامی امور میں تعاون فرمائیں۔\nجزاکم اللہ خیراً کثیراً\nوالسلام — انتظامیہ مدرسہ اشرفیہ تجوید القرآن، دریا خان';
-    }
-    if (stage === '2') {
-      return 'السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحترم والد صاحب!\nمدرسہ اشرفیہ تجوید القرآن دریا خان کی جانب سے دوبارہ نہایت شائستگی کے ساتھ یاد دہانی کروائی جا رہی ہے کہ آپ کے بچے *' + stName + '* ولد ' + fatherName + ' کی ماہ *' + monthLabel + '* کی فیس مبلغ *' + amountStr + '* ابھی تک موصول نہیں ہو سکی۔\nبراہِ کرم جلد از جلد فیس ادا فرما کر ممنون فرمائیں۔ اللہ تعالیٰ آپ کے رزق و کاروبار میں برکت عطا فرمائے۔ آمین!\nوالسلام — انتظامیہ مدرسہ اشرفیہ تجوید القرآن';
-    }
-    return 'السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحترم جناب ' + fatherName + ' صاحب!\nنہایت ادب و احترام کے ساتھ گزارش ہے کہ آپ کے فرزند *' + stName + '* کی ماہ *' + monthLabel + '* کی بقایا فیس مبلغ *' + amountStr + '* ابھی تک بقایا ہے۔\nآپ سے پُرخلوص درخواست ہے کہ جلد از جلد بقایا فیس کلیئر کروا دیجیے تاکہ مدرسے کا حساب مکمل ہو سکے۔ آپ کے تعاون کا بے حد شکریہ۔\nجزاک اللہ خیراً — مدرسہ اشرفیہ تجوید القرآن، دریا خان';
+    return 'السلام علیکم ورحمۃ اللہ وبرکاتہ\nمحترم جناب ' + fatherName + ' صاحب!\nمدرسہ اشرفیہ تجوید القرآن دریا خان کی جانب سے ادب و احترام کے ساتھ یاد دہانی ہے کہ *' + stName + '* کی ماہ *' + monthLabel + '* کی فیس مبلغ *' + amountStr + '* واجب الادا ہے۔\nجزاک اللہ خیراً';
   }
-
-  function setUrduRemStage(stage, skipRender) {
-    urduRemStage = stage;
-    ['1', '2', '3'].forEach(function(k) {
-      var b = document.getElementById('remBtn' + k);
-      b.className = 'btn btn-sm ' + (k === stage ? 'btn-primary' : 'btn-outline');
-    });
-    document.getElementById('remUrduPreview').textContent =
-      buildPoliteUrduReminderText(stage, '[طالب علم کا نام]', '[والد کا نام]', '[مہینہ]', '[مقررہ رقم]');
-    if (!skipRender) renderUrduReminders();
-  }
-
-  function getUrduRemMap() {
-    var mLabel = document.getElementById('dashMonth').value + '_' + document.getElementById('dashYear').value;
-    var key = 'ash_rem_' + mLabel + '_' + urduRemStage;
-    try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
-  }
-  function markUrduRemSent(stId) {
-    var mLabel = document.getElementById('dashMonth').value + '_' + document.getElementById('dashYear').value;
-    var key = 'ash_rem_' + mLabel + '_' + urduRemStage;
-    var map = getUrduRemMap();
-    map[stId] = true;
-    localStorage.setItem(key, JSON.stringify(map));
-    renderUrduReminders();
-  }
-  function resetUrduRemMarks() {
-    var mLabel = document.getElementById('dashMonth').value + '_' + document.getElementById('dashYear').value;
-    var key = 'ash_rem_' + mLabel + '_' + urduRemStage;
-    localStorage.removeItem(key);
-    renderUrduReminders();
-    showToast('ریمائنڈر نشانات ری سیٹ ہو گئے');
-  }
-
-  function getDueStudentsForUrduReminders() {
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var q = (document.getElementById('remSearchInp').value || '').toLowerCase().trim();
-    return activeStudents().filter(function(st) {
-      if (isFeePaidForMonth(st, mLabel)) return false;
-      if (q && (st.name + ' ' + st.fatherName + ' ' + st.phone).toLowerCase().indexOf(q) === -1) return false;
-      return true;
-    });
-  }
-
+  function setUrduRemStage(stage, skipRender) { urduRemStage = stage; document.getElementById('remUrduPreview').textContent = buildPoliteUrduReminderText(stage, '[طالب علم]', '[والد]', '[مہینہ]', '[رقم]'); if (!skipRender) renderUrduReminders(); }
+  function getUrduRemMap() { try { return JSON.parse(localStorage.getItem('ash_rem_' + urduRemStage) || '{}'); } catch (e) { return {}; } }
+  function resetUrduRemMarks() { localStorage.removeItem('ash_rem_' + urduRemStage); renderUrduReminders(); }
+  function getDueStudentsForUrduReminders() { var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value; var q = (document.getElementById('remSearchInp').value || '').toLowerCase().trim(); return activeStudents().filter(function(st) { return !isFeePaidForMonth(st, mLabel) && (!q || (st.name + ' ' + st.fatherName).toLowerCase().indexOf(q) > -1); }); }
   function renderUrduReminders() {
-    var list = getDueStudentsForUrduReminders();
-    var sentMap = getUrduRemMap();
-    document.getElementById('remDueCountBadge').textContent = list.length + ' باقی';
-
-    if (!list.length) {
-      document.getElementById('remPendingStudentsList').innerHTML =
-        '<div style="text-align:center;color:var(--green);font-weight:bold;padding:14px;">ماشاء اللہ! اس مہینے تمام طلبہ کی فیس جمع ہو چکی ہے۔</div>';
-      return;
-    }
-
+    var list = getDueStudentsForUrduReminders(); document.getElementById('remDueCountBadge').textContent = list.length + ' باقی';
+    document.getElementById('remPendingStudentsList').innerHTML = list.map(function(st) { return '<div class="st-card-row" style="cursor:default;"><div style="display:flex;justify-content:space-between;"><div><b>' + esc(st.name) + '</b> (' + fmtRs(st.monthlyFee) + ')</div><button class="btn btn-sm btn-wa" onclick="sendSingleUrduRem(\'' + esc(st.id) + '\', \'wa\')">WA</button></div></div>'; }).join('') || '<div style="text-align:center;color:var(--green);">کوئی بقایا نہیں۔</div>';
     renderReminderPrintableSheet(list);
-    document.getElementById('remPendingStudentsList').innerHTML = list.map(function(st) {
-      var sent = !!sentMap[st.id];
-      return '<div class="st-card-row ' + (sent ? 'reminded' : '') + '" style="cursor:default;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<div><b>' + esc(st.name) + '</b> <span style="font-size:12px;color:var(--muted);">ولد ' + esc(st.fatherName) + '</span> ' +
-            (sent ? '<span class="badge badge-green">✓ بھیجا گیا</span>' : '') + '<br>' +
-            '<span style="font-size:12px;color:var(--red);">واجب الادا: <b>' + fmtRs(st.monthlyFee) + '</b></span></div>' +
-          '<div style="display:flex;gap:5px;flex-shrink:0;">' +
-            '<button class="btn btn-sm btn-wa" onclick="sendSingleUrduRem(\'' + esc(st.id) + '\', \'wa\')">WA</button>' +
-            '<button class="btn btn-sm btn-sms" onclick="sendSingleUrduRem(\'' + esc(st.id) + '\', \'sms\')">SMS</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
   }
-
   function sendSingleUrduRem(stId, channel) {
-    var st = allStudents.find(function(x) { return x.id === stId; });
-    if (!st) return;
+    var st = allStudents.find(function(x) { return x.id === stId; }); if (!st) return;
     var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
     var msg = buildPoliteUrduReminderText(urduRemStage, st.name, st.fatherName, mLabel, fmtRs(st.monthlyFee));
-    markUrduRemSent(st.id);
-
-    if (channel === 'wa') {
-      var wa = formatPkWa(st.phone);
-      var enc = encodeURIComponent(msg);
-      window.open(wa ? ('https://wa.me/' + wa + '?text=' + enc) : ('https://wa.me/?text=' + enc), '_blank');
-    } else {
-      var num = String(st.phone || '').replace(/[^\d+]/g, '');
-      window.location.href = 'sms:' + num + '?body=' + encodeURIComponent(msg.replace(/\*/g, ''));
-    }
+    var map = getUrduRemMap(); map[st.id] = true; localStorage.setItem('ash_rem_' + urduRemStage, JSON.stringify(map));
+    if (channel === 'wa') { var wa = formatPkWa(st.phone); window.open(wa ? ('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/?text=' + encodeURIComponent(msg)), '_blank'); }
+    else window.location.href = 'sms:' + String(st.phone || '').replace(/[^\d+]/g, '') + '?body=' + encodeURIComponent(msg);
   }
-
-  function sendNextUrduReminder(channel) {
-    var list = getDueStudentsForUrduReminders();
-    var sentMap = getUrduRemMap();
-    var nextSt = list.find(function(x) { return !sentMap[x.id]; });
-    if (!nextSt) {
-      alert('فہرست کے تمام بقایا والدین کو یاد دہانی بھیجی جا چکی ہے! دوبارہ شروع کرنے کے لیے "نشانات ری سیٹ" دبائیں۔');
-      return;
-    }
-    sendSingleUrduRem(nextSt.id, channel);
-  }
-
+  function sendNextUrduReminder(ch) { var nextSt = getDueStudentsForUrduReminders().find(function(x) { return !getUrduRemMap()[x.id]; }); if (!nextSt) { alert('سب کو بھیجا جا چکا ہے۔'); return; } sendSingleUrduRem(nextSt.id, ch); }
   function renderReminderPrintableSheet(list) {
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var subEl = document.getElementById('remSheetSub');
-    var bodyEl = document.getElementById('remSheetBody');
-    if (subEl) subEl.textContent = 'بقایا / ریمائنڈر طلبہ (' + mLabel + ') — تاریخ: ' + todayStr();
-    if (!bodyEl) return;
-
-    if (!list.length) {
-      bodyEl.innerHTML = '<div style="text-align:center;color:var(--green);font-weight:bold;padding:10px;">اس مہینے کوئی طالب علم بقایا نہیں ہے۔</div>';
-      return;
-    }
-
-    var totDue = 0;
-    var rows = list.map(function(st, idx) {
-      var amt = Number(st.monthlyFee) || 0;
-      totDue += amt;
-      return '<tr><td>' + (idx + 1) + '</td><td><b>' + esc(st.name) + '</b></td><td>' + esc(st.fatherName || '—') + '</td><td>' + esc(st.phone || '—') + '</td><td><b>' + amt.toLocaleString() + '</b></td></tr>';
-    }).join('');
-
-    bodyEl.innerHTML =
-      '<table class="data-table"><thead><tr><th>#</th><th>نام طالب علم</th><th>ولدیت</th><th>فون</th><th>بقایا فیس</th></tr></thead><tbody>' +
-      rows +
-      '<tr style="background:#f8fafc;font-weight:bold;"><td colspan="4">کل بقایا فیس (' + list.length + ' طلبہ)</td><td>' + totDue.toLocaleString() + '</td></tr>' +
-      '</tbody></table>';
+    var bodyEl = document.getElementById('remSheetBody'); if (!bodyEl) return;
+    var tot = list.reduce(function(a, s) { return a + (Number(s.monthlyFee) || 0); }, 0);
+    bodyEl.innerHTML = '<table class="data-table"><thead><tr><th>#</th><th>نام</th><th>ولدیت</th><th>فیس</th></tr></thead><tbody>' + list.map(function(s, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(s.name) + '</td><td>' + esc(s.fatherName || '—') + '</td><td>' + (Number(s.monthlyFee) || 0).toLocaleString() + '</td></tr>'; }).join('') + '<tr><td colspan="3"><b>کل</b></td><td><b>' + tot.toLocaleString() + '</b></td></tr></tbody></table>';
   }
-
   function shareReminderListToMuhtamim() {
-    var list = getDueStudentsForUrduReminders();
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    if (!list.length) { alert('اس مہینے کوئی بقایا طالب علم موجود نہیں۔'); return; }
-    var tot = 0;
-    var lines = list.map(function(st, i) {
-      var amt = Number(st.monthlyFee) || 0;
-      tot += amt;
-      return (i + 1) + '. ' + st.name + ' ولد ' + (st.fatherName || '-') + ' — ' + fmtRs(amt);
-    });
-    var msg = [
-      'السلام علیکم ورحمۃ اللہ',
-      'محترم مہتمم صاحب! مدرسہ اشرفیہ تجوید القرآن دریا خان',
-      'ماہ *' + mLabel + '* کے بقایا / ریمائنڈر طلبہ کی فہرست (' + list.length + ' طلبہ):',
-      '--------------------------------',
-      lines.join('
-'),
-      '--------------------------------',
-      'کل بقایا فیس: *' + fmtRs(tot) + '*'
-    ].join('
-');
+    var list = getDueStudentsForUrduReminders(); if (!list.length) return;
+    var lines = list.map(function(st, i) { return (i + 1) + '. ' + st.name + ' — ' + fmtRs(st.monthlyFee); });
+    var msg = ['السلام علیکم', 'بقایا طلبہ فہرست:', lines.join('\n')].join('\n');
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   }
+  async function downloadReminderListPdf() { var c = await html2canvas(document.getElementById('remPrintableSheet'), { scale: 2, backgroundColor: '#ffffff' }); var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' }); pdf.addImage(c.toDataURL('image/jpeg', 0.94), 'JPEG', 10, 10, 190, (c.height * 190) / c.width); pdf.save('Pending_Students_' + todayStr() + '.pdf'); }
 
-  async function downloadReminderListPdf() {
-    var list = getDueStudentsForUrduReminders();
-    renderReminderPrintableSheet(list);
-    showLoader(true, 'بقایا طلبہ کی PDF تیار ہو رہی ہے...');
-    try {
-      var canvas = await html2canvas(document.getElementById('remPrintableSheet'), { scale: 2, backgroundColor: '#ffffff' });
-      var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      var w = 190, h = (canvas.height * w) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 10, 10, w, h);
-      pdf.save('Pending_Students_List_' + todayStr() + '.pdf');
-      showToast('بقایا لسٹ PDF محفوظ ہو گئی ✓');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
-
-  // --- 4. MUHTAMIM HANDOVER & ON-SCREEN DIGITAL SIGNATURE ---
   var muhtamimSigInk = false;
   function initMuhtamimSigPad() {
-    var canvas = document.getElementById('muhtamimSigCanvas');
-    var ctx = canvas.getContext('2d');
-    var drawing = false;
-
-    function getPos(e) {
-      var rect = canvas.getBoundingClientRect();
-      var cx = e.touches ? e.touches[0].clientX : e.clientX;
-      var cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (cx - rect.left) * (canvas.width / rect.width),
-        y: (cy - rect.top) * (canvas.height / rect.height)
-      };
-    }
-    function startD(e) {
-      e.preventDefault();
-      drawing = true;
-      muhtamimSigInk = true;
-      var p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    }
-    function moveD(e) {
-      if (!drawing) return;
-      e.preventDefault();
-      var p = getPos(e);
-      ctx.lineWidth = 2.8;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#0f2c67';
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    }
-    function endD() { drawing = false; }
-
-    canvas.addEventListener('mousedown', startD);
-    canvas.addEventListener('mousemove', moveD);
-    window.addEventListener('mouseup', endD);
-    canvas.addEventListener('touchstart', startD, { passive: false });
-    canvas.addEventListener('touchmove', moveD, { passive: false });
-    canvas.addEventListener('touchend', endD);
-  }
-
-  function resizeMuhtamimCanvas() {
-    var canvas = document.getElementById('muhtamimSigCanvas');
-    var rect = canvas.getBoundingClientRect();
-    if (rect.width > 0) {
-      canvas.width = rect.width * 2;
-      canvas.height = 145 * 2;
-      muhtamimSigInk = false;
-    }
-  }
-
-  function clearMuhtamimSig() {
-    var canvas = document.getElementById('muhtamimSigCanvas');
-    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-    muhtamimSigInk = false;
-  }
-
-  function fillAllAvailableCash() {
-    var s = computeCashStats();
-    document.getElementById('hoAmountInp').value = Math.max(0, s.netCashAll);
-  }
-
-  async function submitMuhtamimHandover() {
-    if (userRole === 'viewer') return;
-    var amt = Number(document.getElementById('hoAmountInp').value) || 0;
-    if (amt <= 0) { alert('براہِ کرم حوالگی کی درست رقم درج کریں۔'); return; }
-
-    var sigData = muhtamimSigInk ? document.getElementById('muhtamimSigCanvas').toDataURL('image/png') : '';
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var rawNote = document.getElementById('hoNotesInp').value.trim();
-    var finalNote = sigData ? rawNote : ([rawNote, 'دستخط باقی (آن لائن لنک)'].filter(Boolean).join(' | '));
-    var hoRec = {
-      id: 'REC-' + new Date().getTime(),
-      date: document.getElementById('hoDateInp').value || todayStr(),
-      type: 'مہتمم حوالگی',
-      name: document.getElementById('hoToInp').value.trim() || 'مہتمم صاحب',
-      subInfo: 'از: ' + (document.getElementById('hoFromInp').value.trim() || 'ناظمِ مدرسہ'),
-      month: mLabel,
-      receiptNo: 'VCH-' + (101 + allRecords.filter(function(r) { return r.type === 'مہتمم حوالگی'; }).length),
-      amount: amt,
-      balanceDue: 0,
-      notes: finalNote,
-      signatureData: sigData
-    };
-
-    allRecords.push(hoRec);
-    saveCache();
-    clearMuhtamimSig();
-    document.getElementById('hoAmountInp').value = '';
-    refreshAll();
-    openVoucherModal(hoRec);
-
-    try {
-      var res = await apiCall('saveRecord', { record: hoRec });
-      if (res.records) allRecords = res.records;
-      if (res.savedRecord) {
-        activeVoucher = res.savedRecord;
-        renderVoucherHtml(res.savedRecord);
-      }
-      saveCache();
-      refreshAll();
-      showToast('دستخط شدہ حوالگی واؤچر محفوظ ✓');
-    } catch (e) {
-      showToast('مقامی طور پر محفوظ ہو گیا');
-    }
-  }
-
-  function renderHandoverVouchers() {
-    var s = computeCashStats();
-    document.getElementById('hoAvailableCashBadge').textContent = 'موجودہ کیش: ' + fmtRs(s.netCashAll);
-    var list = allRecords.filter(function(r) { return r.type === 'مہتمم حوالگی'; }).slice().reverse();
-    document.getElementById('hoVouchersList').innerHTML = list.map(function(v) {
-      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;">' +
-        '<div><b>' + esc(v.receiptNo || 'VCH') + '</b> — <b>' + fmtRs(v.amount) + '</b><br>' +
-        '<span style="font-size:12px;color:var(--muted);">' + esc(v.date) + ' | ' + esc(v.name) + '</span></div>' +
-        '<button class="btn btn-sm btn-outline" onclick=\'openVoucherModal(' + JSON.stringify(v).replace(/'/g, "&#39;") + ')\'>واؤچر دیکھیں</button>' +
-      '</div>';
-    }).join('') || '<div style="text-align:center;color:var(--muted);">ابھی کوئی حوالگی واؤچر درج نہیں ہوا۔</div>';
-  }
-
-  function renderVoucherHtml(v) {
-    document.getElementById('voucherPrintBox').innerHTML =
-      '<div class="doc-head">' +
-        '<img src="' + madrasaLogo + '" alt="لوگو">' +
-        '<div><h3 style="margin:0;font-size:17px;color:var(--primary-dark);">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3>' +
-        '<p style="margin:0;font-size:12px;color:var(--muted);">باضابطہ نقد حوالگی پروف واؤچر (مہتمم کھاتہ)</p></div>' +
-      '</div>' +
-      '<div class="doc-row"><span>واؤچر نمبر:</span><b>' + esc(v.receiptNo || '—') + '</b></div>' +
-      '<div class="doc-row"><span>تاریخ و مہینہ:</span><b>' + esc(v.date) + ' (' + esc(v.month || '') + ')</b></div>' +
-      '<div class="doc-row" style="background:var(--gold-soft);padding:5px 6px;border-radius:6px;"><span><b>حوالہ کردہ نقد رقم:</b></span><b style="color:var(--primary-dark);font-size:16px;">' + fmtRs(v.amount) + '</b></div>' +
-      '<div class="doc-row"><span>وصول کنندہ:</span><b>' + esc(v.name) + '</b></div>' +
-      (v.subInfo ? '<div class="doc-row"><span>تفصیل:</span><span>' + esc(v.subInfo) + '</span></div>' : '') +
-      (v.notes ? '<div class="doc-row"><span>نوٹ:</span><span>' + esc(v.notes) + '</span></div>' : '') +
-      '<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end;">' +
-        '<div style="border-top:1px solid #000;min-width:120px;text-align:center;font-size:12px;padding-top:2px;">جمع کنندہ دستخط</div>' +
-        '<div style="text-align:center;">' +
-          (v.signatureData ? '<img src="' + v.signatureData + '" style="max-height:62px;max-width:155px;display:block;margin:0 auto;">' : '') +
-          '<div style="border-top:1px solid #000;min-width:145px;text-align:center;font-size:12px;padding-top:2px;">دستخط مہتمم صاحب (تصدیق شدہ)</div>' +
-        '</div>' +
-      '</div>';
-  }
-
-  function openVoucherModal(v) {
-    activeVoucher = v;
-    renderVoucherHtml(v);
-    document.getElementById('voucherModal').classList.add('show');
-  }
-
-  async function downloadVoucherPdf() {
-    if (!activeVoucher) return;
-    showLoader(true, 'واؤچر PDF تیار ہو رہی ہے...');
-    try {
-      var canvas = await html2canvas(document.getElementById('voucherPrintBox'), { scale: 2, backgroundColor: '#ffffff' });
-      var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
-      var w = 132, h = (canvas.height * w) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 8, 8, w, h);
-      pdf.save('Handover_Voucher_' + (activeVoucher.receiptNo || 'VCH') + '.pdf');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
-
-  function shareVoucherWa() {
-    if (!activeVoucher) return;
-    var v = activeVoucher;
-    var msg = encodeURIComponent([
-      'السلام علیکم ورحمۃ اللہ',
-      'مدرسہ اشرفیہ تجوید القرآن دریا خان (ضلع بھکر)',
-      '*نقد حوالگی پروف واؤچر*',
-      'واؤچر نمبر: ' + (v.receiptNo || '-') + ' | تاریخ: ' + v.date,
-      'حوالہ کردہ رقم: *' + fmtRs(v.amount) + '*',
-      'وصول کنندہ: ' + v.name,
-      'اسکرین پر ڈیجیٹل دستخط محفوظ کر لیے گئے ہیں۔'
-    ].join('\n'));
-    window.open('https://wa.me/?text=' + msg, '_blank');
-  }
-
-  function buildRemoteSignLink(v) {
-    var base = window.location.origin + window.location.pathname;
-    var rid = encodeURIComponent(v.id || v.receiptNo || '');
-    return base + '?api=' + encodeURIComponent(apiUrl) + '&mode=sign&rec=' + rid;
-  }
-
-  function shareRemoteSignLinkForActiveVoucher() {
-    if (!activeVoucher) return;
-    if (!apiUrl) { alert('پہلے گوگل شیٹ لنک جوڑیں۔'); return; }
-    var v = activeVoucher;
-    var signUrl = buildRemoteSignLink(v);
-    var msg = [
-      'السلام علیکم ورحمۃ اللہ وبرکاتہ',
-      'محترم مہتمم صاحب! مدرسہ اشرفیہ تجوید القرآن، دریا خان',
-      'آپ کے نام *' + fmtRs(v.amount) + '* کی نقد حوالگی (' + (v.receiptNo || '') + ' | ' + v.date + ') درج کر دی گئی ہے۔',
-      'براہِ کرم نیچے دیے گئے لنک کو کھول کر اپنے موبائل اسکرین پر دستخط فرما دیں تاکہ ریکارڈ میں آپ کی طرف سے وصولی تصدیق ہو جائے:',
-      signUrl
-    ].join('\n');
-    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-  }
-
-  var remoteSigInk = false;
-  var pendingSignRecordId = '';
-
-  function initRemoteSigPad() {
-    var c = document.getElementById('remoteSigCanvas');
-    if (!c) return;
-    var ctx = c.getContext('2d');
-    var drawing = false;
-    function pt(e) {
-      var r = c.getBoundingClientRect();
-      var x = e.touches ? e.touches[0].clientX : e.clientX;
-      var y = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (x - r.left) * (c.width / r.width), y: (y - r.top) * (c.height / r.height) };
-    }
-    function sD(e) { e.preventDefault(); drawing = true; remoteSigInk = true; var p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+    var canvas = document.getElementById('muhtamimSigCanvas'), ctx = canvas.getContext('2d'), drawing = false;
+    function pt(e) { var r = canvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (canvas.width / r.width), y: (cy - r.top) * (canvas.height / r.height) }; }
+    function sD(e) { e.preventDefault(); drawing = true; muhtamimSigInk = true; var p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
     function mD(e) { if (!drawing) return; e.preventDefault(); var p = pt(e); ctx.lineWidth = 2.8; ctx.lineCap = 'round'; ctx.strokeStyle = '#0f2c67'; ctx.lineTo(p.x, p.y); ctx.stroke(); }
     function eD() { drawing = false; }
-    c.addEventListener('mousedown', sD); c.addEventListener('mousemove', mD); window.addEventListener('mouseup', eD);
-    c.addEventListener('touchstart', sD, { passive: false }); c.addEventListener('touchmove', mD, { passive: false }); c.addEventListener('touchend', eD);
+    canvas.addEventListener('mousedown', sD); canvas.addEventListener('mousemove', mD); window.addEventListener('mouseup', eD);
+    canvas.addEventListener('touchstart', sD, { passive: false }); canvas.addEventListener('touchmove', mD, { passive: false }); canvas.addEventListener('touchend', eD);
   }
-
-  function clearRemoteSig() {
-    var c = document.getElementById('remoteSigCanvas');
-    if (!c) return;
-    c.getContext('2d').clearRect(0, 0, c.width, c.height);
-    remoteSigInk = false;
+  function resizeMuhtamimCanvas() { var c = document.getElementById('muhtamimSigCanvas'), r = c.getBoundingClientRect(); if (r.width > 0) { c.width = r.width * 2; c.height = 290; muhtamimSigInk = false; } }
+  function clearMuhtamimSig() { var c = document.getElementById('muhtamimSigCanvas'); c.getContext('2d').clearRect(0, 0, c.width, c.height); muhtamimSigInk = false; }
+  function fillAllAvailableCash() { document.getElementById('hoAmountInp').value = Math.max(0, computeCashStats().netCashAll); }
+  async function submitMuhtamimHandover() {
+    var amt = Number(document.getElementById('hoAmountInp').value) || 0; if (amt <= 0) { alert('رقم درج کریں۔'); return; }
+    var sig = muhtamimSigInk ? document.getElementById('muhtamimSigCanvas').toDataURL('image/png') : '';
+    var rec = { id: 'REC-' + Date.now(), date: document.getElementById('hoDateInp').value || todayStr(), type: 'مہتمم حوالگی', name: document.getElementById('hoToInp').value.trim() || 'مہتمم صاحب', subInfo: 'از: ' + document.getElementById('hoFromInp').value.trim(), month: document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value, receiptNo: 'VCH-' + (101 + allRecords.length), amount: amt, balanceDue: 0, notes: document.getElementById('hoNotesInp').value.trim(), signatureData: sig };
+    allRecords.push(rec); saveCache(); clearMuhtamimSig(); refreshAll(); openVoucherModal(rec);
+    try { var res = await apiCall('saveRecord', { record: rec }); if (res.records) allRecords = res.records; saveCache(); refreshAll(); } catch (e) {}
   }
-
-  function openRemoteSignModalIfNeeded() {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('mode') !== 'sign') return;
-    var recParam = params.get('rec') || '';
-    var target = allRecords.find(function(r) { return r.id === recParam || r.receiptNo === recParam; });
-    if (!target) return;
-    pendingSignRecordId = target.id;
-    document.getElementById('remoteSignSummary').innerHTML =
-      '<div class="doc-row"><span>واؤچر نمبر:</span><b>' + esc(target.receiptNo || '—') + '</b></div>' +
-      '<div class="doc-row"><span>تاریخ:</span><b>' + esc(target.date) + '</b></div>' +
-      '<div class="doc-row"><span>وصول کنندہ:</span><b>' + esc(target.name) + '</b></div>' +
-      '<div class="doc-row" style="background:var(--gold-soft);padding:5px 6px;border-radius:6px;"><span><b>حوالہ کردہ رقم:</b></span><b style="color:var(--green);font-size:16px;">' + fmtRs(target.amount) + '</b></div>';
-    document.getElementById('remoteSignModal').classList.add('show');
-    setTimeout(function() {
-      var c = document.getElementById('remoteSigCanvas');
-      var rect = c.getBoundingClientRect();
-      if (rect.width > 0) { c.width = rect.width * 2; c.height = 145 * 2; }
-      initRemoteSigPad();
-      remoteSigInk = false;
-    }, 120);
+  function renderHandoverVouchers() {
+    document.getElementById('hoAvailableCashBadge').textContent = 'کیش: ' + fmtRs(computeCashStats().netCashAll);
+    var list = allRecords.filter(function(r) { return r.type === 'مہتمم حوالگی'; }).slice().reverse();
+    document.getElementById('hoVouchersList').innerHTML = list.map(function(v) { return '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);"><div><b>' + esc(v.receiptNo) + '</b> — ' + fmtRs(v.amount) + '</div><button class="btn btn-sm btn-outline" onclick=\'openVoucherModal(' + JSON.stringify(v).replace(/'/g, "&#39;") + ')\'>واؤچر</button></div>'; }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی واؤچر نہیں۔</div>';
   }
+  function renderVoucherHtml(v) { document.getElementById('voucherPrintBox').innerHTML = '<div class="doc-head"><img src="' + madrasaLogo + '" alt="لوگو"><div><h3 style="margin:0;font-size:17px;">مدرسہ اشرفیہ تجوید القرآن، دریا خان</h3><p style="margin:0;font-size:12px;">حوالگی واؤچر</p></div></div><div class="doc-row"><span>نمبر:</span><b>' + esc(v.receiptNo) + '</b></div><div class="doc-row"><span>رقم:</span><b>' + fmtRs(v.amount) + '</b></div>' + (v.signatureData ? '<img src="' + v.signatureData + '" style="max-height:60px;display:block;margin:8px auto;">' : ''); }
+  function openVoucherModal(v) { activeVoucher = v; renderVoucherHtml(v); document.getElementById('voucherModal').classList.add('show'); }
+  async function downloadVoucherPdf() { if (!activeVoucher) return; var c = await html2canvas(document.getElementById('voucherPrintBox'), { scale: 2, backgroundColor: '#ffffff' }); var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' }); pdf.addImage(c.toDataURL('image/jpeg', 0.95), 'JPEG', 8, 8, 132, (c.height * 132) / c.width); pdf.save('Voucher_' + (activeVoucher.receiptNo || 'VCH') + '.pdf'); }
+  function shareVoucherWa() { if (!activeVoucher) return; window.open('https://wa.me/?text=' + encodeURIComponent('حوالگی واؤچر ' + activeVoucher.receiptNo + ': ' + fmtRs(activeVoucher.amount)), '_blank'); }
+  function shareRemoteSignLinkForActiveVoucher() { if (!activeVoucher || !apiUrl) return; var link = window.location.origin + window.location.pathname + '?api=' + encodeURIComponent(apiUrl) + '&mode=sign&rec=' + encodeURIComponent(activeVoucher.id); window.open('https://wa.me/?text=' + encodeURIComponent('مہتمم صاحب آن لائن دستخط لنک:\n' + link), '_blank'); }
+  function clearRemoteSig() { var c = document.getElementById('remoteSigCanvas'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+  function openRemoteSignModalIfNeeded() {}
+  async function submitRemoteMuhtamimSignature() {}
 
-  async function submitRemoteMuhtamimSignature() {
-    if (!remoteSigInk) { alert('براہِ کرم اسکرین پر دستخط فرمائیں۔'); return; }
-    var sigData = document.getElementById('remoteSigCanvas').toDataURL('image/png');
-    var idx = allRecords.findIndex(function(r) { return r.id === pendingSignRecordId; });
-    if (idx > -1) {
-      allRecords[idx].signatureData = sigData;
-      allRecords[idx].notes = (allRecords[idx].notes || '').replace('دستخط باقی (آن لائن لنک)', '').trim() + ' | مہتمم صاحب نے آن لائن دستخط کر کے وصولی تصدیق کی';
-    }
-    saveCache();
-    closeAllModals();
-    refreshAll();
-    showLoader(true, 'مہتمم صاحب کے دستخط گوگل شیٹ میں محفوظ ہو رہے ہیں...');
-    try {
-      var resp = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'signHandover',
-          pin: activePin,
-          mode: 'sign',
-          recordId: pendingSignRecordId,
-          signatureData: sigData,
-          signerNote: 'مہتمم صاحب نے آن لائن دستخط کر کے وصولی تصدیق کی'
-        })
-      });
-      var data = await resp.json();
-      if (data && data.records) { allRecords = data.records; saveCache(); refreshAll(); }
-      alert('✅ شکریہ! آپ کے دستخط محفوظ ہو گئے اور وصولی کی تصدیق ایپ و گوگل شیٹ میں درج ہو گئی ہے۔');
-    } catch (e) {
-      alert('مقامی طور پر دستخط محفوظ ہو گئے؛ انٹرنیٹ چیک کریں۔');
-    } finally { showLoader(false); }
-  }
+  function renderShopkeepers() { var list = allShopkeepers.filter(function(s) { return s.status !== 'Left'; }); document.getElementById('skList').innerHTML = list.map(function(sk) { return '<div class="st-card-row" style="cursor:default;"><b>' + esc(sk.name) + '</b> (' + fmtRs(sk.monthlyAmount) + ')</div>'; }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی دکاندار نہیں۔</div>'; }
+  function openNewShopkeeperModal() { document.getElementById('shopkeeperModal').classList.add('show'); }
+  async function saveShopkeeperForm() { var sk = { id: 'SHP-' + Date.now(), name: document.getElementById('skName').value.trim(), fundType: document.getElementById('skFundType').value, monthlyAmount: Number(document.getElementById('skAmount').value) || 0, phone: document.getElementById('skPhone').value.trim(), slipNo: document.getElementById('skSlip').value.trim(), status: 'Active', notes: document.getElementById('skNotes').value.trim() }; if (!sk.name) return; allShopkeepers.push(sk); saveCache(); closeAllModals(); refreshAll(); try { await apiCall('saveShopkeeper', { shopkeeper: sk }); } catch (e) {} }
 
-  // --- 5. SHOPKEEPERS / SADAQAT ---
-  function renderShopkeepers() {
-    var q = (document.getElementById('skSearch').value || '').toLowerCase().trim();
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var list = allShopkeepers.filter(function(s) {
-      return s.status !== 'Left' && (!q || (s.name + ' ' + s.slipNo + ' ' + s.notes + ' ' + s.phone).toLowerCase().indexOf(q) > -1);
-    });
-
-    document.getElementById('skList').innerHTML = list.map(function(sk) {
-      var paid = allRecords.some(function(r) { return (r.type === 'صدقہ' || r.type === 'زکوٰۃ') && r.name === sk.name && r.month === mLabel; });
-      return '<div class="st-card-row" style="cursor:default;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-          '<div><b>' + esc(sk.name) + '</b> <span class="badge badge-gold">' + esc(sk.fundType) + ' | پرچی ' + esc(sk.slipNo || '-') + '</span></div>' +
-          (paid ? '<span class="badge badge-green">✓ وصول</span>' : '<button class="btn btn-sm btn-green" onclick="collectShopkeeperNow(\'' + esc(sk.id) + '\')">وصول (' + sk.monthlyAmount + ')</button>') +
-        '</div>' +
-        '<div style="font-size:12px;color:var(--muted);">فون: ' + esc(sk.phone || '—') + ' | پتہ: ' + esc(sk.notes || '—') + '</div>' +
-      '</div>';
-    }).join('') || '<div style="text-align:center;color:var(--muted);padding:10px;">کوئی دکاندار درج نہیں۔</div>';
-  }
-
-  async function collectShopkeeperNow(skId) {
-    if (userRole === 'viewer') return;
-    var sk = allShopkeepers.find(function(x) { return x.id === skId; });
-    if (!sk) return;
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var rec = {
-      id: 'REC-' + new Date().getTime(),
-      date: todayStr(),
-      type: sk.fundType || 'صدقہ',
-      name: sk.name,
-      subInfo: sk.notes || '',
-      month: mLabel,
-      receiptNo: 'ASH-' + (101 + allRecords.length),
-      amount: Number(sk.monthlyAmount) || 0,
-      balanceDue: 0,
-      notes: 'پرچی نمبر ' + (sk.slipNo || '-'),
-      phone: sk.phone || ''
-    };
-    allRecords.push(rec);
-    saveCache();
-    refreshAll();
-    openReceiptModal(rec);
-    try {
-      var res = await apiCall('saveRecord', { record: rec });
-      if (res.records) allRecords = res.records;
-      saveCache();
-      refreshAll();
-    } catch (e) {}
-  }
-
-  function openNewShopkeeperModal() {
-    if (userRole === 'viewer') return;
-    document.getElementById('shopkeeperModal').classList.add('show');
-  }
-  async function saveShopkeeperForm() {
-    var sk = {
-      id: 'SHP-' + new Date().getTime(),
-      name: document.getElementById('skName').value.trim(),
-      fundType: document.getElementById('skFundType').value,
-      monthlyAmount: Number(document.getElementById('skAmount').value) || 0,
-      phone: document.getElementById('skPhone').value.trim(),
-      slipNo: document.getElementById('skSlip').value.trim(),
-      status: 'Active',
-      notes: document.getElementById('skNotes').value.trim()
-    };
-    if (!sk.name) { alert('نام درج کریں۔'); return; }
-    allShopkeepers.push(sk);
-    saveCache();
-    closeAllModals();
-    refreshAll();
-    showToast('دکاندار محفوظ ✓');
-    try {
-      var res = await apiCall('saveShopkeeper', { shopkeeper: sk });
-      if (res.shopkeepers) allShopkeepers = res.shopkeepers;
-      saveCache();
-      refreshAll();
-    } catch (e) {}
-  }
-
-  // --- 6. KHATA (EXPENSES, SALARIES, OTHER INCOME) ---
   async function submitKhataEntry() {
-    if (userRole === 'viewer') return;
-    var amt = Number(document.getElementById('khAmount').value) || 0;
-    var nm = document.getElementById('khName').value.trim();
-    if (!nm || amt <= 0) { alert('نام اور درست رقم درج کریں۔'); return; }
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var proofInp = document.getElementById('khProofFile');
-    var proofData = '';
-    if (proofInp && proofInp.files && proofInp.files[0]) {
-      proofData = await new Promise(function(resolve) {
-        var fr = new FileReader();
-        fr.onload = function(ev) { resolve(ev.target.result || ''); };
-        fr.readAsDataURL(proofInp.files[0]);
-      });
-    }
-    var rec = {
-      id: 'REC-' + new Date().getTime(),
-      date: document.getElementById('khDate').value || todayStr(),
-      type: document.getElementById('khType').value,
-      name: nm,
-      subInfo: '',
-      month: mLabel,
-      receiptNo: '',
-      amount: amt,
-      balanceDue: 0,
-      notes: document.getElementById('khNotes').value.trim(),
-      proofData: proofData
-    };
-    allRecords.push(rec);
-    saveCache();
-    document.getElementById('khAmount').value = '';
-    document.getElementById('khName').value = '';
-    document.getElementById('khNotes').value = '';
-    refreshAll();
-    showToast('اندراج محفوظ ✓');
-    try {
-      var res = await apiCall('saveRecord', { record: rec });
-      if (res.records) allRecords = res.records;
-      saveCache();
-      refreshAll();
-    } catch (e) {}
+    var amt = Number(document.getElementById('khAmount').value) || 0, nm = document.getElementById('khName').value.trim(); if (!nm || amt <= 0) return;
+    var proofInp = document.getElementById('khProofFile'), proofData = '';
+    if (proofInp && proofInp.files && proofInp.files[0]) proofData = await new Promise(function(res) { var fr = new FileReader(); fr.onload = function(e) { res(e.target.result || ''); }; fr.readAsDataURL(proofInp.files[0]); });
+    var rec = { id: 'REC-' + Date.now(), date: document.getElementById('khDate').value || todayStr(), type: document.getElementById('khType').value, name: nm, subInfo: '', month: document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value, receiptNo: '', amount: amt, balanceDue: 0, notes: document.getElementById('khNotes').value.trim(), proofData: proofData };
+    allRecords.push(rec); saveCache(); refreshAll(); try { await apiCall('saveRecord', { record: rec }); } catch (e) {}
   }
+  function renderKhataHistory() { var list = allRecords.filter(function(r) { return r.type !== 'فیس' && r.type !== 'صدقہ' && r.type !== 'زکوٰۃ' && r.type !== 'مہتمم حوالگی'; }).slice().reverse(); document.getElementById('khList').innerHTML = list.slice(0, 15).map(function(r) { return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><b>' + esc(r.name) + '</b><span>' + fmtRs(r.amount) + '</span></div>'; }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی اندراج نہیں۔</div>'; }
 
-  function renderKhataHistory() {
-    var list = allRecords.filter(function(r) {
-      return r.type !== 'فیس' && r.type !== 'صدقہ' && r.type !== 'زکوٰۃ' && r.type !== 'مہتمم حوالگی';
-    }).slice().reverse();
-    document.getElementById('khList').innerHTML = list.slice(0, 20).map(function(r) {
-      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13.5px;">' +
-        '<div><span class="badge badge-gold">' + esc(r.type) + '</span> <b>' + esc(r.name) + '</b><br>' +
-        '<span style="font-size:12px;color:var(--muted);">' + esc(r.date) + (r.notes ? (' | ' + esc(r.notes)) : '') + '</span></div>' +
-        '<b>' + fmtRs(r.amount) + '</b>' +
-      '</div>';
-    }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی اندراج نہیں۔</div>';
-  }
+  function renderStudentsDirectory() { var list = activeStudents(); document.getElementById('stCountLbl').textContent = list.length; document.getElementById('stDirList').innerHTML = list.map(function(st) { return '<div class="st-card-row" style="cursor:default;"><b>' + esc(st.name) + '</b> ولد ' + esc(st.fatherName) + ' (' + fmtRs(st.monthlyFee) + ')</div>'; }).join('') || '<div style="color:var(--muted);text-align:center;">کوئی طالب علم نہیں۔</div>'; }
+  function openNewStudentModal() { document.getElementById('studentModal').classList.add('show'); }
+  async function saveStudentForm() { var st = { id: 'ST-' + Date.now(), name: document.getElementById('smName').value.trim(), fatherName: document.getElementById('smFather').value.trim(), monthlyFee: Number(document.getElementById('smFee').value) || 0, phone: document.getElementById('smPhone').value.trim(), status: 'Active', joinDate: todayStr(), notes: document.getElementById('smNotes').value.trim() }; if (!st.name || !st.fatherName) return; allStudents.push(st); saveCache(); closeAllModals(); refreshAll(); try { await apiCall('saveStudent', { student: st }); } catch (e) {} }
 
-  // --- 7. STUDENTS DIRECTORY ---
-  function renderStudentsDirectory() {
-    var q = (document.getElementById('stDirSearch').value || '').toLowerCase().trim();
-    var mLabel = document.getElementById('dashMonth').value + ' ' + document.getElementById('dashYear').value;
-    var list = activeStudents().filter(function(s) {
-      return !q || (s.name + ' ' + s.fatherName + ' ' + s.phone + ' ' + s.id).toLowerCase().indexOf(q) > -1;
-    });
-    document.getElementById('stCountLbl').textContent = list.length;
+  function renderLedgerSearch() { document.getElementById('ledMatches').innerHTML = ''; }
+  function jumpFromLedgerToCollect() { openTab('collect'); }
+  function shareLedgerWa() {}
 
-    document.getElementById('stDirList').innerHTML = list.map(function(st) {
-      var paid = isFeePaidForMonth(st, mLabel);
-      return '<div class="st-card-row" style="cursor:default;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<div><b>' + esc(st.name) + '</b> <span style="font-size:12px;color:var(--muted);">ولد ' + esc(st.fatherName) + '</span><br>' +
-          '<span style="font-size:12px;color:var(--primary);">فیس: ' + fmtRs(st.monthlyFee) + ' | ' + esc(st.phone || '—') + '</span></div>' +
-          '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
-            (paid ? '<span class="badge badge-green">✓ جمع</span>' :
-              '<button class="btn btn-sm btn-wa" onclick="sendSingleUrduRem(\'' + esc(st.id) + '\', \'wa\')">یاد دہانی WA</button>') +
-            (userRole === 'admin' ? '<button class="btn btn-sm btn-outline" onclick="openEditStudentModal(\'' + esc(st.id) + '\')">ترمیم</button>' : '') +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('') || '<div style="text-align:center;color:var(--muted);">کوئی طالب علم درج نہیں۔</div>';
-  }
-
-  function openNewStudentModal() {
-    if (userRole === 'viewer') return;
-    document.getElementById('smModalTitle').textContent = 'نیا طالب علم داخل کریں';
-    document.getElementById('smId').value = '';
-    document.getElementById('smName').value = '';
-    document.getElementById('smFather').value = '';
-    document.getElementById('smFee').value = '1000';
-    document.getElementById('smPhone').value = '';
-    document.getElementById('smNotes').value = '';
-    document.getElementById('studentModal').classList.add('show');
-  }
-  function openEditStudentModal(stId) {
-    var st = allStudents.find(function(x) { return x.id === stId; });
-    if (!st) return;
-    document.getElementById('smModalTitle').textContent = 'طالب علم میں ترمیم';
-    document.getElementById('smId').value = st.id;
-    document.getElementById('smName').value = st.name;
-    document.getElementById('smFather').value = st.fatherName;
-    document.getElementById('smFee').value = st.monthlyFee;
-    document.getElementById('smPhone').value = st.phone;
-    document.getElementById('smNotes').value = st.notes;
-    document.getElementById('studentModal').classList.add('show');
-  }
-  async function saveStudentForm() {
-    var st = {
-      id: document.getElementById('smId').value || ('ST-' + new Date().getTime()),
-      name: document.getElementById('smName').value.trim(),
-      fatherName: document.getElementById('smFather').value.trim(),
-      monthlyFee: Number(document.getElementById('smFee').value) || 0,
-      phone: document.getElementById('smPhone').value.trim(),
-      status: 'Active',
-      joinDate: todayStr(),
-      notes: document.getElementById('smNotes').value.trim()
-    };
-    if (!st.name || !st.fatherName) { alert('طالب علم اور والد کا نام درج کریں۔'); return; }
-    var idx = allStudents.findIndex(function(x) { return x.id === st.id; });
-    if (idx > -1) allStudents[idx] = st; else allStudents.push(st);
-    saveCache();
-    closeAllModals();
-    refreshAll();
-    showToast('طالب علم محفوظ ✓');
-    try {
-      var res = await apiCall('saveStudent', { student: st });
-      if (res.students) allStudents = res.students;
-      saveCache();
-      refreshAll();
-    } catch (e) {}
-  }
-
-  // --- 8. STUDENT 12-MONTH LEDGER ---
-  function renderLedgerSearch() {
-    var q = (document.getElementById('ledSearch').value || '').toLowerCase().trim();
-    var list = activeStudents().filter(function(s) {
-      return !q || (s.name + ' ' + s.fatherName).toLowerCase().indexOf(q) > -1;
-    });
-    document.getElementById('ledMatches').innerHTML = list.slice(0, 15).map(function(st) {
-      return '<div class="st-card-row" onclick="openStudentLedgerCard(\'' + esc(st.id) + '\')">' +
-        '<b>' + esc(st.name) + '</b> ولد ' + esc(st.fatherName) + ' (فیس: ' + fmtRs(st.monthlyFee) + ')' +
-      '</div>';
-    }).join('');
-  }
-
-  function openStudentLedgerCard(stId) {
-    var st = allStudents.find(function(x) { return x.id === stId; });
-    if (!st) return;
-    activeLedgerStudentId = st.id;
-    var y = document.getElementById('dashYear').value;
-    document.getElementById('ledStTitle').textContent = st.name + ' ولد ' + st.fatherName;
-    document.getElementById('ledStMeta').textContent = 'ماہانہ فیس: ' + fmtRs(st.monthlyFee) + ' | سال ' + y;
-
-    document.getElementById('ledMonthsGrid').innerHTML = URDU_MONTHS.map(function(m) {
-      var lbl = m + ' ' + y;
-      var paid = isFeePaidForMonth(st, lbl);
-      return '<div class="m-tile ' + (paid ? 'paid' : 'unpaid') + '"><b>' + m + '</b><div>' + (paid ? '✓ جمع' : 'باقی') + '</div></div>';
-    }).join('');
-
-    var recs = allRecords.filter(function(r) { return (r.type === 'فیس' || r.type.toLowerCase() === 'fee') && r.name === st.name; }).slice().reverse();
-    document.getElementById('ledReceiptsHtml').innerHTML = recs.map(function(r) {
-      return '<div class="doc-row"><span>' + esc(r.month) + ' (' + esc(r.date) + ')</span><b>' + fmtRs(r.amount) + '</b></div>';
-    }).join('') || '<div style="font-size:12px;color:var(--muted);">کوئی رسید درج نہیں۔</div>';
-
-    document.getElementById('ledDetailCard').style.display = 'block';
-  }
-
-  function jumpFromLedgerToCollect() {
-    if (!activeLedgerStudentId) return;
-    openTab('collect');
-    selectStudentForRapidFee(activeLedgerStudentId);
-  }
-  function shareLedgerWa() {
-    if (!activeLedgerStudentId) return;
-    sendSingleUrduRem(activeLedgerStudentId, 'wa');
-  }
-
-  // --- 9. REPORTS & PDF ---
   function renderReportTable() {
-    var m = document.getElementById('dashMonth').value;
-    var y = document.getElementById('dashYear').value;
-    var mLabel = m + ' ' + y;
-    document.getElementById('repHeaderSub').textContent = 'مختصر ماہانہ مالیاتی گوشوارہ — ' + mLabel + ' | تاریخ: ' + todayStr();
-
-    var mRecs = allRecords.filter(function(r) {
-      return (r.month === mLabel) || (String(r.date || '').indexOf(y + '-' + String(URDU_MONTHS.indexOf(m) + 1).padStart(2, '0')) === 0);
-    });
-
-    var paidFeeRecs = mRecs.filter(function(r) { return r.type === 'فیس' || r.type.toLowerCase() === 'fee'; });
-    var paidFeeSum = paidFeeRecs.reduce(function(a, b) { return a + (Number(b.amount) || 0); }, 0);
-
-    var shopRecs = mRecs.filter(function(r) { return r.type === 'صدقہ' || r.type === 'زکوٰۃ'; });
-    var shopSum = shopRecs.reduce(function(a, b) { return a + (Number(b.amount) || 0); }, 0);
-
-    var extraRecs = mRecs.filter(function(r) { return r.type === 'دیگر آمدن' || r.type === 'مہتمم وصولی'; });
-    var extraSum = extraRecs.reduce(function(a, b) { return a + (Number(b.amount) || 0); }, 0);
-
-    var outRecs = mRecs.filter(function(r) { return r.type === 'تنخواہ' || r.type === 'اخراجات' || r.type === 'مہتمم حوالگی'; });
-    var outSum = outRecs.reduce(function(a, b) { return a + (Number(b.amount) || 0); }, 0);
-
-    var unpaidStudents = activeStudents().filter(function(st) { return !isFeePaidForMonth(st, mLabel); });
-    var unpaidSum = unpaidStudents.reduce(function(a, st) { return a + (Number(st.monthlyFee) || 0); }, 0);
-
-    var totIn = paidFeeSum + shopSum + extraSum;
-    document.getElementById('repSummaryStrip').innerHTML =
-      'جمع شدہ فیس: <b>' + fmtRs(paidFeeSum) + '</b> (' + paidFeeRecs.length + ' رسیدیں) | دکاندار: <b>' + fmtRs(shopSum) + '</b> | اضافی رسیدیں: <b>' + fmtRs(extraSum) + '</b> | بقایا طلبہ: <b>' + fmtRs(unpaidSum) + '</b>';
-
-    var htmlSec = '';
-
-    // 1. Paid Students: ONLY total summary (no individual paid names to save print pages)
-    htmlSec += '<div style="background:#ecfdf5;border:1px solid #86efac;border-radius:8px;padding:7px 10px;margin-bottom:10px;font-size:13.5px;">' +
-      '<b>1. بچوں کی فیس جمع شدہ رقم:</b> <span style="color:var(--green);font-weight:bold;">' + fmtRs(paidFeeSum) + '</span> ' +
-      '<span style="font-size:12px;color:var(--muted);">(' + paidFeeRecs.length + ' طلبہ سے وصول — تفصیلی نام صفحہ بچانے کے لیے شامل نہیں کیے گئے)</span>' +
-    '</div>';
-
-    // 2. Unpaid Students List (only those who have NOT paid)
-    htmlSec += '<div style="font-weight:bold;color:var(--red);margin-bottom:4px;font-size:14px;">2. جن بچوں نے فیس نہیں دی (بقایا طلبہ کی فہرست — ' + unpaidStudents.length + ')</div>';
-    if (unpaidStudents.length) {
-      htmlSec += '<table class="data-table" style="margin-bottom:10px;"><thead><tr><th>#</th><th>نام طالب علم</th><th>ولدیت</th><th>بقایا فیس</th></tr></thead><tbody>' +
-        unpaidStudents.map(function(st, i) {
-          return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(st.name) + '</b></td><td>' + esc(st.fatherName || '—') + '</td><td style="color:var(--red);font-weight:bold;">' + (Number(st.monthlyFee) || 0).toLocaleString() + '</td></tr>';
-        }).join('') +
-        '<tr style="background:#fef2f2;font-weight:bold;"><td colspan="3">کل بقایا فیس</td><td>' + unpaidSum.toLocaleString() + '</td></tr>' +
-        '</tbody></table>';
-    } else {
-      htmlSec += '<div style="font-size:12.5px;color:var(--green);margin-bottom:10px;">کوئی طالب علم بقایا نہیں ہے۔</div>';
-    }
-
-    // 3. Shopkeeper Contributions
-    htmlSec += '<div style="font-weight:bold;color:var(--primary-dark);margin-bottom:4px;font-size:14px;">3. دکانداروں سے وصول شدہ رقوم (' + shopRecs.length + ')</div>';
-    if (shopRecs.length) {
-      htmlSec += '<table class="data-table" style="margin-bottom:10px;"><thead><tr><th>تاریخ</th><th>دکاندار / مد</th><th>رسید</th><th>رقم</th></tr></thead><tbody>' +
-        shopRecs.map(function(r) {
-          return '<tr><td>' + esc(r.date) + '</td><td><b>' + esc(r.name) + '</b> (' + esc(r.type) + ')</td><td>' + esc(r.receiptNo || '—') + '</td><td><b>' + (Number(r.amount) || 0).toLocaleString() + '</b></td></tr>';
-        }).join('') +
-        '</tbody></table>';
-    } else {
-      htmlSec += '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">اس مہینے کوئی دکاندار وصولی درج نہیں۔</div>';
-    }
-
-    // 4. Extra / Other Receipts
-    htmlSec += '<div style="font-weight:bold;color:var(--primary-dark);margin-bottom:4px;font-size:14px;">4. اضافی / دیگر رسیدیں (' + extraRecs.length + ')</div>';
-    if (extraRecs.length) {
-      htmlSec += '<table class="data-table" style="margin-bottom:10px;"><thead><tr><th>تاریخ</th><th>مد / نام</th><th>تفصیل</th><th>رقم</th></tr></thead><tbody>' +
-        extraRecs.map(function(r) {
-          return '<tr><td>' + esc(r.date) + '</td><td><b>' + esc(r.name) + '</b> (' + esc(r.type) + ')</td><td>' + esc(r.notes || '—') + '</td><td><b>' + (Number(r.amount) || 0).toLocaleString() + '</b></td></tr>';
-        }).join('') +
-        '</tbody></table>';
-    } else {
-      htmlSec += '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">کوئی اضافی رسید درج نہیں۔</div>';
-    }
-
-    // 5. Expenses, Salaries & Muhtamim Handover Record (آمدن خرچ کا خرچ والا حصہ)
-    htmlSec += '<div style="font-weight:bold;color:var(--primary-dark);margin-bottom:4px;font-size:14px;">5. اخراجات، تنخواہیں اور مہتمم حوالگی کا ریکارڈ (' + outRecs.length + ')</div>';
-    if (outRecs.length) {
-      htmlSec += '<table class="data-table" style="margin-bottom:10px;"><thead><tr><th>تاریخ</th><th>مد</th><th>نام / تفصیل</th><th>رقم</th></tr></thead><tbody>' +
-        outRecs.map(function(r) {
-          return '<tr><td>' + esc(r.date) + '</td><td><b>' + esc(r.type) + '</b></td><td>' + esc(r.name) + (r.notes ? (' — ' + esc(r.notes)) : '') + '</td><td style="color:var(--red);font-weight:bold;">' + (Number(r.amount) || 0).toLocaleString() + '</td></tr>';
-        }).join('') +
-        '<tr style="background:#fef2f2;font-weight:bold;"><td colspan="3">کل اخراجات، تنخواہیں و حوالگی</td><td>' + outSum.toLocaleString() + '</td></tr>' +
-        '</tbody></table>';
-    } else {
-      htmlSec += '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">اس مہینے کوئی خرچ یا حوالگی درج نہیں۔</div>';
-    }
-
-    htmlSec += '<div style="background:var(--gold-soft);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:13px;">' +
-      'کل آمدن: <b>' + fmtRs(totIn) + '</b> | کل خرچ و حوالگی: <b>' + fmtRs(outSum) + '</b> | کیش بیلنس: <b>' + fmtRs(computeCashStats().netCashAll) + '</b>' +
-    '</div>';
-
-    document.getElementById('repBodyHtml').innerHTML = htmlSec;
-  }
-
-  function shareMonthlySummaryWa() {
     var s = computeCashStats();
-    var unpaid = getDueStudentsForUrduReminders();
-    var uLines = unpaid.map(function(st, i) { return (i + 1) + '. ' + st.name + ' — ' + fmtRs(st.monthlyFee); }).join('
-');
-    var msg = [
-      'السلام علیکم ورحمۃ اللہ',
-      'مدرسہ اشرفیہ تجوید القرآن دریا خان',
-      'ماہانہ خلاصہ (*' + s.mLabel + '*):',
-      '• جمع شدہ فیس: *' + fmtRs(s.feeColl) + '*',
-      '• دکاندار وصولی: *' + fmtRs(s.sadaqatColl) + '*',
-      '• اضافی آمدن: *' + fmtRs(s.otherIn) + '*',
-      unpaid.length ? ('
-*بقایا طلبہ (' + unpaid.length + '):*
-' + uLines) : '
-تمام طلبہ کی فیس مکمل ہے۔'
-    ].join('
-');
-    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    document.getElementById('repHeaderSub').textContent = 'ماہانہ مالیاتی گوشوارہ — ' + s.mLabel;
+    document.getElementById('repSummaryStrip').innerHTML = 'فیس: <b>' + fmtRs(s.feeColl) + '</b> | دکاندار: <b>' + fmtRs(s.sadaqatColl) + '</b> | خرچ: <b>' + fmtRs(s.expSal) + '</b> | کیش: <b>' + fmtRs(s.netCashAll) + '</b>';
+    document.getElementById('repBodyHtml').innerHTML = '';
   }
+  function shareMonthlySummaryWa() { var s = computeCashStats(); window.open('https://wa.me/?text=' + encodeURIComponent('خلاصہ ' + s.mLabel + ': فیس ' + fmtRs(s.feeColl) + '، کیش ' + fmtRs(s.netCashAll)), '_blank'); }
+  async function downloadReportPdf() { var c = await html2canvas(document.getElementById('reportPrintArea'), { scale: 2, backgroundColor: '#ffffff' }); var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' }); pdf.addImage(c.toDataURL('image/jpeg', 0.94), 'JPEG', 10, 10, 190, (c.height * 190) / c.width); pdf.save('Report_' + todayStr() + '.pdf'); }
 
-  async function downloadReportPdf() {
-    showLoader(true, 'A4 پی ڈی ایف رپورٹ تیار ہو رہی ہے...');
-    try {
-      var canvas = await html2canvas(document.getElementById('reportPrintArea'), { scale: 2, backgroundColor: '#ffffff' });
-      var pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      var w = 190, h = (canvas.height * w) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 10, 10, w, h);
-      pdf.save('Madrasa_Ashrafia_Report_' + todayStr() + '.pdf');
-      showToast('PDF محفوظ ہو گئی ✓');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
-
-  // --- 10. SETTINGS & MUHTAMIM SHARE ---
-  function shareMuhtamimLink() {
-    if (!apiUrl) { alert('پہلے گوگل شیٹ لنک جوڑیں۔'); return; }
-    var base = window.location.origin + window.location.pathname;
-    var link = base + '?api=' + encodeURIComponent(apiUrl) + '&mode=viewer';
-    var msg = encodeURIComponent('السلام علیکم ورحمۃ اللہ\nمدرسہ اشرفیہ تجوید القرآن دریا خان کا آن لائن حساب و فیس رجسٹر (صرف مشاہدہ کے لیے):\n' + link);
-    window.open('https://wa.me/?text=' + msg, '_blank');
-  }
-
-  function saveUrlFromSettings() {
-    var u = document.getElementById('setApiUrlInp').value.trim();
-    if (!u.startsWith('https://script.google.com/')) { alert('درست لنک درج کریں۔'); return; }
-    apiUrl = u;
-    localStorage.setItem('ash_api_url', u);
-    showToast('لنک محفوظ ہو گیا ✓');
-  }
-  async function syncCloudNow() {
-    showLoader(true, 'کلاؤڈ سے ڈیٹا تازہ ہو رہا ہے...');
-    try {
-      var res = await apiCall('unlockAndLoad', { pin: activePin });
-      if (res.logoData) madrasaLogo = res.logoData;
-      allStudents = res.students || [];
-      allShopkeepers = res.shopkeepers || [];
-      allRecords = res.records || [];
-      saveCache();
-      refreshAll();
-      showToast('ریکارڈ اپ ڈیٹ ہو گیا ✓');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
-
-  function uploadMadrasaLogo(ev) {
-    var f = ev.target.files && ev.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function(e) {
-      var img = new Image();
-      img.onload = async function() {
-        var c = document.createElement('canvas');
-        c.width = 180; c.height = 180;
-        c.getContext('2d').drawImage(img, 0, 0, 180, 180);
-        var b64 = c.toDataURL('image/png');
-        madrasaLogo = b64;
-        document.getElementById('topLogoImg').src = b64;
-        document.getElementById('repLogoImg').src = b64;
-        document.getElementById('lockLogoImg').src = b64;
-        saveCache();
-        showToast('لوگو محفوظ ✓');
-        try { await apiCall('saveLogo', { logoData: b64 }); } catch (err) {}
-      };
-      img.src = e.target.result;
-    };
-    r.readAsDataURL(f);
-  }
-
-  async function changeAdminPin() {
-    var o = document.getElementById('oldPinInp').value.trim();
-    var n = document.getElementById('newPinInp').value.trim();
-    if (n.length < 4) { alert('نیا پن کوڈ کم از کم 4 ہندسوں کا رکھیں۔'); return; }
-    showLoader(true, 'پن کوڈ تبدیل ہو رہا ہے...');
-    try {
-      await apiCall('changePin', { oldPin: o, newPin: n });
-      activePin = n;
-      if (localStorage.getItem('ash_bio_on') === '1') localStorage.setItem('ash_bio_pin', btoa(n));
-      document.getElementById('oldPinInp').value = '';
-      document.getElementById('newPinInp').value = '';
-      alert('✅ پن کوڈ تبدیل ہو گیا!');
-    } catch (e) { alert(e.message); }
-    finally { showLoader(false); }
-  }
+  function shareMuhtamimLink() { if (!apiUrl) return; var link = window.location.origin + window.location.pathname + '?api=' + encodeURIComponent(apiUrl) + '&mode=viewer'; window.open('https://wa.me/?text=' + encodeURIComponent('مہتمم صاحب ویو اونلی لنک:\n' + link), '_blank'); }
+  function saveUrlFromSettings() { var u = document.getElementById('setApiUrlInp').value.trim(); if (!u.startsWith('https://script.google.com/')) return; apiUrl = u; localStorage.setItem('ash_api_url', u); showToast('محفوظ ✓'); }
+  async function syncCloudNow() { var res = await apiCall('unlockAndLoad', { pin: activePin }); allStudents = res.students || []; allShopkeepers = res.shopkeepers || []; allRecords = res.records || []; saveCache(); refreshAll(); showToast('سنک مکمل ✓'); }
+  function uploadMadrasaLogo(ev) { var f = ev.target.files && ev.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(e) { madrasaLogo = e.target.result; document.getElementById('topLogoImg').src = madrasaLogo; document.getElementById('lockLogoImg').src = madrasaLogo; saveCache(); }; r.readAsDataURL(f); }
+  async function changeAdminPin() { var o = document.getElementById('oldPinInp').value.trim(), n = document.getElementById('newPinInp').value.trim(); if (n.length < 4) return; await apiCall('changePin', { oldPin: o, newPin: n }); activePin = n; alert('پن تبدیل ہو گیا'); }
 
   initLockScreen();
 </script>
